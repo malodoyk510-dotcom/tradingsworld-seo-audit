@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://tradingsworld.com/o-nas/trader-chisty/#profilepage",
+      "url": "https://tradingsworld.com/o-nas/trader-chisty/",
+      "name": "Сергей Чистый — трейдер и эксперт платформы «Мир Трейдинга»",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://tradingsworld.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://tradingsworld.com/o-nas/trader-chisty/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tradingsworld.com/o-nas/trader-chisty/#person",
+      "name": "Сергей Чистый",
+      "url": "https://tradingsworld.com/o-nas/trader-chisty/",
+      "image": "https://tradingsworld.com/upload/resize_cache/landing/9e9/450_450_1/yo0d2k2taq2py3rkknb1g2lbeiivllb6.png",
+      "jobTitle": "Трейдер-эксперт",
+      "worksFor": {
+        "@id": "https://tradingsworld.com/#organization"
+      },
+      "knowsAbout": [
+        "Алготрейдинг",
+        "Торговые роботы MQL4",
+        "Трейдинг на рынке Форекс",
+        "Алготрейдинг в криптовалюте"
+      ],
+      "sameAs": [
+        "https://www.myfxbook.com/members/ChistiyKanovalov/chistiykonovalov/7432560",
+        "https://www.youtube.com/channel/UCduqOspC5vCcD5LNPdVIt5w",
+        "https://t.me/sovetniki_at"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "domain": "tradingsworld.com",
+    "url": "https://tradingsworld.com/",
+    "audit_date": "2026-12-29",
+    "pages_crawled": 50,
+    "html_pages": 50,
+    "sitemap_urls": 1462,
+    "data_sources": [
+      "seomator-audit (mobile CWV + 50-page crawl)",
+      "render_page.py (Playwright Chromium)",
+      "sitemap_discovery.py (--expand)",
+      "transport_check.py",
+      "parse_html.py (13 templates)",
+      "page_checks.py (13 templates)",
+      "content_quality.py (13 templates)",
+      "metadata_template.py (13 templates)",
+      "agentic_check.py",
+      "agent_ux_check.py",
+      "WebSearch (zero-paid-tool fallback)"
+    ],
+    "unavailable": [
+      "GSC",
+      "GA4",
+      "CrUX",
+      "PageSpeed Insights API (anonymous 429 quota exceeded / no API key)",
+      "DataForSEO",
+      "Common Crawl (timeout)",
+      "HeadlessChrome screenshots (nginx 403 on HeadlessChrome UA)"
+    ]
+  },
+  "summary": {
+    "health_score": 61.4,
+    "business_type": "EdTech / Financial Trading Education & Trading Software (YMYL Finance)",
+    "top_findings": [
+      "Критически медленные мобильные Core Web Vitals на главной: LCP 10.91s, FCP 5.69s, TTFB 3845ms, CLS 0.165; 1184 KiB неиспользуемого JS, 381 KiB неиспользуемого CSS, PNG-баннер попапа 1.81 МБ и дубль jQuery 1.10.0 от модуля burbon.snow на 33/50 страниц.",
+      "robots.txt блокирует критические ресурсы в /local/: заблокированы 6 изображений на 50/50 страниц (включая logo-ny.webp и SVG-иконки), все 4 preloaded WOFF2-шрифта Montserrat и оба favicon (.ico и .svg).",
+      "Системные дубли и каннибализация в каталоге: карточка /katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/ копирует title и description раздела /katalog/ (из-за чего невидима в поиске и ИИ-ответах); 4 страницы Money Hunter SMC 1.0 и 2 страницы Smart Trade Assistant совпадают на 95-96%.",
+      "3 реальные битые внутренние ссылки (HTTP 404) на /katalog/trading-sovetniki/ ведут на устаревший путь /katalog/sovetniki/profitbot-* без 301-редиректа.",
+      "Противоречия NAP и пробелы E-E-A-T/Schema: на основном шаблоне и в разделе /o-nas/ (Bitrix Sites24) различаются офис (5-Н против 30/3 пом. 9-Н), телефон (+7 812 против +7 499) и VK (tradings_world против trading_learning); на 570 статьях /base/ и /magazine/news/ нет авторства, а datePublished в микроразметке сломан (05.11.2021MSK00:00:00)."
+    ],
+    "quick_wins": [
+      "Обновить /robots.txt: разрешить .webp, .avif, .svg, .ico, .woff, .woff2 в /local/ и /bitrix/, добавить Allow: *PAGEN_2=*, убрать дубли Sitemap и Clean-param.",
+      "Исправить 3 битые ссылки 404 на /katalog/trading-sovetniki/ + добавить 301-редирект /katalog/sovetniki/* -> /katalog/trading-sovetniki/* и заполнить 3 пустых href='' в слайдере команды на главной.",
+      "Прописать уникальные title/description для карточки «Индикатор Снайпер для TradingView», «Онлайн-торговля 2.0», «Снайпер Классик» и исправить опечатку «Подерживается».",
+      "Отключить модуль burbon.snow (удалит дубль jQuery 1.10.0 и 25 snow-картинок без alt/размеров) и сжать PNG-баннер skyweb24.popuppro с 1.81 МБ до <80 КБ WebP + убрать exit-intent попап на мобильных.",
+      "Убрать дубль /books/ из sitemap-files.xml, включить Secure и SameSite=Lax для PHPSESSID и BITRIX_ST_SALE_UID, исправить невалидный ISO-формат datePublished в статьях."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 68,
+      "weight": 22,
+      "what_works": [
+        "Валидный TLS 1.3 и wildcard-сертификат *.tradingsworld.com (GlobalSign, действует до 2027-04-05, 96 дней).",
+        "Чистые одношаговые 301-редиректы HTTP -> HTTPS и www -> non-www.",
+        "Корректный статус HTTP 404 для несуществующих URL (нет soft-404).",
+        "Полноценный SSR HTML (2206 слов в сыром HTML против 2278 в отрендеренном DOM — нулевой JS-разрыв).",
+        "Валидный sitemapindex (1462 уникальных URL в 7 картах), 25 из 25 выборочно проверенных URL отдают HTTP 200."
+      ],
+      "findings": [
+        {
+          "title": "robots.txt блокирует WebP/SVG-изображения, favicon и WOFF2-шрифты в /local/",
+          "severity": "Critical",
+          "description": "Директива Disallow: /local/ блокирует ресурсы, не попавшие в короткий список Allow (.js/.css/.jpg/.png/.gif). В результате на 50/50 страниц заблокированы 6 изображений (включая /local/ny/img/logo-ny.webp и SVG-иконки), оба favicon (/local/templates/main/images/favicon.ico и favicon.svg) и 4 preloaded-шрифта Montserrat (.woff2).",
+          "recommendation": "Добавить Allow для *.webp, *.avif, *.svg, *.ico, *.woff, *.woff2 в /local/ и /bitrix/, а также Allow: *PAGEN_2=*.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "Повторный запуск seomator audit должен дать 0 ошибок crawl-blocked-images и 0 заблокированных шрифтов/favicon."
+        },
+        {
+          "title": "3 битые внутренние ссылки (HTTP 404) на странице /katalog/trading-sovetniki/",
+          "severity": "Critical",
+          "description": "На странице /katalog/trading-sovetniki/ ведут 3 ссылки на устаревший раздел /katalog/sovetniki/ (profitbot-layt, profitbot-master-, profitbot-ekspert), все 3 возвращают HTTP 404 без редиректа.",
+          "recommendation": "Исправить ссылки на /katalog/trading-sovetniki/... и настроить 301-редирект ^/katalog/sovetniki/(.*)$ в Nginx.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -I на все 3 старых URL возвращает HTTP 301 -> 200, SEOmator links-broken-internal = 0."
+        },
+        {
+          "title": "Закрытие noindex/nofollow разделов /webinars/active/ и /magazine/video/* при наличии сквозных ссылок",
+          "severity": "High",
+          "description": "16 страниц /magazine/video/* и страница /webinars/active/ (в главном меню и футере) содержат <meta name='robots' content='noindex, nofollow'>, при этом выводят JSON-LD Organization (конфликт crawl-schema-noindex-conflict).",
+          "recommendation": "Подтвердить с владельцем стратегию индексации: либо открыть полезные страницы для индексации и дополнить контентом, либо убрать их из сквозных навигационных ссылок и не выводить конфликтную микроразметку.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Отсутствие предупреждений core-robots-meta и crawl-schema-noindex-conflict в SEOmator."
+        },
+        {
+          "title": "Дрейф каноникалов по слешу (trailing-slash) и дубль URL /books/ в картах сайта",
+          "severity": "Medium",
+          "description": "Внутренние ссылки и каноникалы местами расходятся по наличию конечного слеша (crawl-canonical-form-drift на 50/50 страниц); URL https://tradingsworld.com/books/ продублирован в sitemap-books.xml и sitemap-files.xml; robots.txt дублирует Sitemap-директивы уже включённые в sitemap.xml.",
+          "recommendation": "Удалить /books/ из sitemap-files.xml, оставить в robots.txt один Sitemap: https://tradingsworld.com/sitemap.xml и унифицировать внутренние ссылки со слешем на конце.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "sitemap_discovery.py --expand показывает duplicates_across_files: 0."
+        },
+        {
+          "title": "Пробелы заголовков безопасности, cookies без Secure/SameSite и необработанные JS-ошибки",
+          "severity": "Medium",
+          "description": "Cookies PHPSESSID (50/50) и BITRIX_ST_SALE_UID (21/50) выставляются без Secure и SameSite; отсутствуют CSP, Permissions-Policy, COOP; HSTS без includeSubDomains; на главной 2 uncaught JS-ошибки (Cannot read properties of null (reading 'style')); 11 внешних ссылок target='_blank' без rel='noopener noreferrer'; PHP-версия скрыта (требует сверки с CVE-2026-109618/109619).",
+          "recommendation": "Включить Secure и SameSite=Lax в php.ini и bitrix/.settings.php, добавить заголовки Nginx (CSP Report-Only, COOP, Permissions-Policy), устранить null-ошибку в JS и проверить php -v.",
+          "effort": "Medium",
+          "surface": "Hosting/DNS",
+          "verify_check": "transport_check.py возвращает 0 findings по cookies и заголовкам; js-console-errors = 0."
+        },
+        {
+          "title": "Nginx блокирует HeadlessChrome (403 Forbidden) и отсутствует IndexNow",
+          "severity": "Low",
+          "description": "Запросы Playwright с дефолтным HeadlessChrome UA получают 403 Forbidden от nginx; протокол IndexNow (Яндекс/Bing) не внедрён.",
+          "recommendation": "Проверить правила WAF/nginx (убедиться, что не режутся легитимные headless-инструменты и зарубежные IP Googlebot) и подключить IndexNow для ускорения индексации новых статей и терминов.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "Проверка логов nginx на отсутствие 403/429 для Googlebot/YandexBot; тест отправки URL в IndexNow."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 64,
+      "weight": 23,
+      "what_works": [
+        "Развёрнутые уникальные тексты без шаблонной генерации (metadata_template.py: 0/13 шаблонных страниц; главная 1692-2206 слов, База знаний 1213 слов, Журнал 1168 слов, Словарь 768 слов).",
+        "Наличие профилей 7 практикующих трейдеров (/o-nas/trader-*) и реальной ссылки на верифицированный Myfxbook у Сергея Чистого.",
+        "Наличие юридических реквизитов ООО «МИР» и дисклеймера о неброкерском характере услуг."
+      ],
+      "findings": [
+        {
+          "title": "Каннибализация и 95-96% дублирование карточек индикаторов по тарифам",
+          "severity": "Critical",
+          "description": "4 URL индикатора Money Hunter SMC 1.0 (1 мес, 6 мес, 12 мес, бессрочно) совпадают на 95-96%; 2 URL Smart Trade Assistant (1 мес и безлимит) совпадают на 95%.",
+          "recommendation": "Объединить периоды подписки в одну каноническую карточку товара с выбором тарифа на странице (301 со старых URL) либо уникализировать описание и внедрить ProductGroup.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "SEOmator content-duplicate-near = 0 на страницах /katalog/torgovye-indikatory/."
+        },
+        {
+          "title": "Внутренние противоречия NAP (адрес, телефон, группа VK) между шаблонами сайта",
+          "severity": "High",
+          "description": "Основной шаблон и JSON-LD указывают офис 5-Н, телефон +7 (812) 214-14-41 и VK vk.com/tradings_world; раздел /o-nas/ (Sites24) указывает телефон +7 (499) 999-12-24, VK vk.com/trading_learning, а страница /o-nas/contacts/ — офис 30/3 пом. 9-Н и помещ./офис 30 при офис 5-Н в футере той же страницы.",
+          "recommendation": "Утвердить единые NAP-данные и синхронизировать их в основном шаблоне, шаблоне Sites24 /o-nas/* и JSON-LD Organization.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Сверка текста, футера и JSON-LD на /, /o-nas/, /o-nas/contacts/ — 100% совпадение."
+        },
+        {
+          "title": "Отсутствие авторства (bylines) и дат обновления на 570 YMYL-статьях",
+          "severity": "High",
+          "description": "Финансовый трейдинг — строгая YMYL-тематика. На проверенных статьях /base/ (177 URL) и /magazine/news/ (393 URL) отсутствуют видимые авторы-эксперты, ссылки на профили /o-nas/trader-*, дата обновления (dateModified) и редакционная политика.",
+          "recommendation": "Вывести блок «Автор / Проверил эксперт» со ссылкой на страницу трейдера, видимые даты публикации/обновления и создать HTML-страницу редакционной политики.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "SEOmator eeat-author-byline и eeat-content-dates проходят на статьях /base/ и /magazine/news/."
+        },
+        {
+          "title": "Тонкий контент на служебных и видео-страницах и правовые документы только в PDF",
+          "severity": "Medium",
+          "description": "Контакты (74 слова), активные вебинары (89 слов), 7 страниц видео/weekly-plan (~234 слова); политика конфиденциальности, оферта и уведомление о рисках размещены только в PDF (/files/*.pdf), из-за чего автопроверки и часть пользователей не видят HTML-страниц доверия.",
+          "recommendation": "Продублировать ключевые правовые документы в виде HTML-страниц со ссылками из футера; добавить текстовые конспекты и таймкоды на страницы видео и разборов.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Наличие HTML-страниц /privacy/, /terms/, /risk-disclosure/ и рост объёма страниц вебинаров/видео >350 слов."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 66,
+      "weight": 20,
+      "what_works": [
+        "Самоссылающиеся rel=canonical на всех проверенных шаблонах.",
+        "Корректные lang='ru', UTF-8, отсутствие шаблонного спама в мета-описаниях.",
+        "Логичная структура H1-H3 в статьях /base/, /magazine/news/ и /base/vocabulary/."
+      ],
+      "findings": [
+        {
+          "title": "Полное дублирование Title и Description на коммерческой карточке «Индикатор Снайпер для TradingView» и ещё 9 URL",
+          "severity": "Critical",
+          "description": "Карточка /katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/ копирует Title и Description раздела /katalog/. Дубли Title найдены на 4/50 страницах, дубли Description — на 10/50; на onlayn-torgovlya-20 Title=Description=19 символов и дубль H1 с категорией; в Money Hunter опечатка «Подерживается».",
+          "recommendation": "Внедрить уникальные Title (50-60 симв.) и Description (120-155 симв.) по таблице fixes/04-titles-and-descriptions.csv.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "SEOmator core-title-unique и content-duplicate-description = 0."
+        },
+        {
+          "title": "Отсутствие <main>, 7 HTML-ошибок, пустые H2, пустые href='' и дубли OG-тегов в /o-nas/",
+          "severity": "High",
+          "description": "50/50 страниц основного шаблона не имеют <main>; на 17/50 страниц каталога есть пустой <h2>; на главной 3 пустых href='' в слайдере команды (Илья Медведев, Михаил Морозов, Артем Венгловский) при наличии живых страниц трейдеров; на /o-nas/* двойной H1 «Добро пожаловать», сломанные H2 «На образовательной» x3, дубли og:title/og:description/og:url x2 и двойное экранирование &amp;quot;.",
+          "recommendation": "Обернуть основной контент в <main>, убрать пустые <h2> и дублирующий DOM в Sites24, заполнить href на профили трейдеров, устранить дубль OG-тегов и duplicate ID #clip0_649_1527.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "SEOmator a11y-main-landmark, a11y-empty-heading, content-broken-html и links-invalid = 0."
+        },
+        {
+          "title": "Обрезка мета-описаний и длинных заголовков, избыточность ссылок (>180) и длинные URL",
+          "severity": "Medium",
+          "description": "23/50 страниц превышают ~920px по ширине Description (главная 173 симв. / 1210px), 21/50 — длиннее 60 симв. по Title; 50/50 страниц содержат 180-204 ссылки (при рекомендации <=100); 27/50 URL длиннее 75 симв. (6 URL >100 симв., есть висячий дефис в конце слага profitbot-master-/).",
+          "recommendation": "Сократить мета-теги по приоритетным страницам, оптимизировать мегаменю/футер по числу ссылок, для новых страниц внедрить правило ЧПУ до 75 символов без висячих дефисов.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Снижение content-description-pixel-width и core-title-length до <5% страниц."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 60,
+      "weight": 10,
+      "what_works": [
+        "Валидный JSON-LD Organization на основном шаблоне с ИНН, ОГРН, КПП, контактами и sameAs.",
+        "Валидный JSON-LD ['Product', 'Course'] на карточках курсов (price, priceCurrency, availability, hasCourseInstance) и Product на индикаторах.",
+        "Присутствует Microdata BreadcrumbList, Book и DefinedTerm на контентных разделах."
+      ],
+      "findings": [
+        {
+          "title": "Невалидный формат дат datePublished (не ISO 8601) в микроразметке статей и главной",
+          "severity": "High",
+          "description": "На статьях /magazine/news/ выводится content='05.11.2021MSK00:00:00', на главной — '29.12.2026'. Оба формата нарушают стандарт ISO 8601 (YYYY-MM-DDThh:mm:ss+03:00), требуемый Schema.org и Google.",
+          "recommendation": "Перевести вывод дат в шаблонах Битрикс в строгий формат ISO 8601 (c / Y-m-d\\TH:i:sP) и перенести Article в JSON-LD с datePublished, dateModified и author.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Валидация статьи в Google Rich Results Test без ошибок по datePublished."
+        },
+        {
+          "title": "Конфликт Microdata и JSON-LD, сломанный WebSite SearchAction и отсутствие JSON-LD в /o-nas/",
+          "severity": "High",
+          "description": "Organization дублируется одновременно в Microdata и JSON-LD без связки; в Microdata WebSite указан URL с двойным слешем https://tradingsworld.com// и относительный SearchAction /search/?q={query}; на всех страницах /o-nas/* полностью отсутствует JSON-LD (включая Person/ProfilePage на страницах трейдеров); на Smart Money Pro указан educationalLevel='Начинающий' вместо среднего уровня.",
+          "recommendation": "Внедрить fixes/01-organization-website-schema.jsonld на всех шаблонах (включая Sites24 /o-nas/*), убрать дублирующую Microdata Organization/WebSite и добавить fixes/02-person-trader-schema.jsonld на страницы трейдеров.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "parse_html.py на /, /o-nas/, /o-nas/trader-chisty/ возвращает чистый JSON-LD @graph без дублей Microdata."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 40,
+      "weight": 10,
+      "what_works": [
+        "Быстрый прямой ответ сервера на тёплом кеше (curl TTFB 195-336ms).",
+        "Включено gzip-сжатие текстовых ответов."
+      ],
+      "findings": [
+        {
+          "title": "Провал мобильных Core Web Vitals: LCP 10.91s, FCP 5.69s, TTFB 3845ms, CLS 0.165",
+          "severity": "Critical",
+          "description": "По замеру SEOmator --cwv --mobile главная страница проваливает все измеряемые метрики (LCP в 4.4 раза хуже порога 2.5s, FCP в 3.2 раза хуже 1.8s, CLS 0.165 > 0.1). Главные причины: 1184 KiB неиспользуемого JS, 381 KiB неиспользуемого CSS, 21-29 CSS и 21-31 JS файлов на страницу, HTML 215 КБ (text/HTML 7.9%), 1514 DOM-узлов и отсутствие Composite/page cache (Cache-Control: private, max-age=0).",
+          "recommendation": "Включить объединение/минификацию CSS и JS в Битрикс, активировать Композитный сайт/микрокеш Nginx без старта PHPSESSID для гостей, внедрить Brotli и HTTP/2-3, вынести критический CSS.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "Повторный seomator audit --cwv --mobile: LCP <= 2.5s, FCP <= 1.8s, CLS <= 0.1."
+        },
+        {
+          "title": "Тяжёлые сторонние/сезонные модули: PNG-попап 1.81 МБ, дубль jQuery 1.10.0 и мобильные оверлеи",
+          "severity": "Critical",
+          "description": "На 13/13 шаблонов грузятся skyweb24.popuppro (PNG 1810 КБ + 186 КБ CSS/JS в head; вызывает mobile-interstitials на 16/50 страниц) и burbon.snow (грузит устаревший jquery-1.10.0.min.js — дубль jQuery на 33/50 страниц + 25 DOM-узлов снежинок). На 17/50 страниц каталога стоит loading='lazy' на выше-сгиба картинках; на 23/50 страниц — горизонтальный скролл на мобильных.",
+          "recommendation": "Отключить burbon.snow, сжать баннер попапа до <80 КБ WebP с отложенной загрузкой и отключить на мобильных, снять lazy с LCP-изображений и добавить max-width: 100% на изображения/iframe.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "SEOmator perf-duplicate-js = 0, perf-lazy-above-fold = 0, mobile-horizontal-scroll = 0, mobile-interstitials = 0."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 58,
+      "weight": 10,
+      "what_works": [
+        "Полноценный SSR HTML (2220 слов без JS) — доступен всем не-JS ИИ-краулерам.",
+        "Все поисковые и обучающие ИИ-боты (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) открыты через User-agent: *.",
+        "Бренд цитируется в WebSearch Proxy по брендовым запросам и по коммерческому запросу «обучение smart money трейдинг курсы»."
+      ],
+      "findings": [
+        {
+          "title": "Нулевая видимость по ключевому продуктовому запросу «индикатор снайпер для tradingview» и информационным SMC-запросам",
+          "severity": "High",
+          "description": "В Search & Entity Grounding Check (6 запросов) сайт не появился в 3 из 6 запросов. По запросу «индикатор снайпер для tradingview» ИИ-выдача утверждает, что официального индикатора для TradingView не существует (прямое следствие дублирующихся Title/Description карточки). На брендовых запросах с отзывами доминируют негативные площадки (Otzovik, Vklader, Coinspot).",
+          "recommendation": "Исправить мета-теги и добавить блок прямого ответа (60-140 слов) на карточке «Снайпер для TradingView», усилить цитируемость SMC-хаба (/base/) фактами и авторством, консолидировать внешние профили и работу с репутацией.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Повторный прогон 6 запросов через 30 дней (2027-01-28): появление tradingsworld.com по «индикатор снайпер для tradingview»."
+        },
+        {
+          "title": "Средняя агентная доступность (Agent-UX 68/100) и отсутствие <main> / llms.txt",
+          "severity": "Medium",
+          "description": "agent_ux_check.py: 68/100 (10 безымянных интерактивных узлов, 3 инпута без label); 50/50 страниц основного шаблона без <main> (geo-content-structure Critical на 7/50, Warning на 42/50); /llms.txt отдаёт 404 (Google Search его игнорирует, но он полезен для части сторонних агентов и Lighthouse Agentic).",
+          "recommendation": "Добавить <main>, aria-label на кнопки/ссылки-иконки, <label> на поля форм и опционально опубликовать /llms.txt из fixes/03-robots-and-llms.txt.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "agent_ux_check.py >= 90/100, geo-content-structure pass."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 55,
+      "weight": 5,
+      "what_works": [
+        "Контентные изображения на главной (31/31) и в статьях /base/, /magazine/, /books/, /vocabulary/ имеют осмысленные русскоязычные alt-атрибуты.",
+        "На главной используются 13 элементов <picture> с современными источниками."
+      ],
+      "findings": [
+        {
+          "title": "48 из 71 изображения на главной без width/height, 22/50 страниц с пустым alt и 5 категорий с 313x313 og:image",
+          "severity": "High",
+          "description": "На 50/50 страниц у значительной доли изображений отсутствуют width/height (48/71 на главной — прямая причина CLS 0.165); на 22/50 страниц отсутствуют alt у картинок контента/карточек (например icon-g-03.svg); на главной 7 control-изображений без alt и 25 декоративных снежинок без alt=''; 5 категорий каталога используют og:image 313x313 (ниже минимума 600x315); 93.2% картинок без srcset/sizes и лишь 31.8% в WebP/AVIF.",
+          "recommendation": "Проставить width/height и loading='lazy' (только below-fold) в шаблонах Битрикс, добавить alt на иконки/карточки, обновить og:image 5 категорий до 1200x630 и перевести PNG/JPG в WebP с srcset.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "SEOmator images-alt-present = 0, social-og-image-reachable = 0, images-dimensions < 5%."
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Точные месячные частотности, KD и числовые позиции не измерялись без подключённых GSC/DataForSEO/Яндекс.Вордстат — числовые поля строго null.",
+    "items": [
+      {
+        "keyword": "обучение smart money трейдинг",
+        "cluster": "Smart Money (коммерческий)",
+        "intent": "Commercial",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Observed in WebSearch citations",
+        "serp_features": ["AI Overview", "Video", "Courses"],
+        "recommended_action": "Усилить главную и /katalog/kursy-smart-money/ по CWV, кейсам и E-E-A-T",
+        "target_url": "https://tradingsworld.com/katalog/kursy-smart-money/"
+      },
+      {
+        "keyword": "индикатор снайпер для tradingview",
+        "cluster": "Торговые индикаторы",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["AI Overview", "Video"],
+        "recommended_action": "Срочно заменить дубль Title/Description и добавить ответ-блок на карточке",
+        "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/"
+      },
+      {
+        "keyword": "индикатор money hunter smc",
+        "cluster": "Торговые индикаторы",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Observed in WebSearch citations (split with m-hunter.ru / moneyhuntersmc.ru)",
+        "serp_features": ["AI Overview"],
+        "recommended_action": "Консолидировать 4 дубля тарифов в 1 URL и устранить каннибализацию с сателлитами",
+        "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/indikator-money-hunter-smc-1.0-na-1-mesyats/"
+      },
+      {
+        "keyword": "что такое smart money в трейдинге",
+        "cluster": "Smart Money (информационный хаб)",
+        "intent": "Informational",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["AI Overview", "PAA", "Video"],
+        "recommended_action": "Создать флагманский хаб-гайд в /base/ с авторством, схемами BOS/CHoCH/FVG и перелинковкой",
+        "target_url": "https://tradingsworld.com/base/"
+      },
+      {
+        "keyword": "курсы по трейдингу с нуля",
+        "cluster": "Обучение трейдингу",
+        "intent": "Commercial",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["AI Overview", "Aggregators"],
+        "recommended_action": "Усилить /katalog/dlya-novichkov/ уникальным Title, программой, лицензией и кейсами",
+        "target_url": "https://tradingsworld.com/katalog/dlya-novichkov/"
+      },
+      {
+        "keyword": "торговые советники форекс купить",
+        "cluster": "Алготрейдинг и роботы",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not measured",
+        "serp_features": ["Organic"],
+        "recommended_action": "Починить 3 битые ссылки 404 на ProfitBot и уникализировать Title карточки ProfitBot Лайт",
+        "target_url": "https://tradingsworld.com/katalog/trading-sovetniki/"
+      },
+      {
+        "keyword": "онлайн торговля трейдинг обучение",
+        "cluster": "Практика и наставничество",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not measured",
+        "serp_features": ["Organic", "Video"],
+        "recommended_action": "Устранить дубль H1 и 19-символьные Title/Description на onlayn-torgovlya-20",
+        "target_url": "https://tradingsworld.com/katalog/online-torgovlia/onlayn-torgovlya-20/"
+      },
+      {
+        "keyword": "мир трейдинга отзывы",
+        "cluster": "Бренд и репутация (SERM)",
+        "intent": "Navigational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Observed in WebSearch citations (competes with Otzovik/Vklader)",
+        "serp_features": ["AI Overview", "Reviews"],
+        "recommended_action": "Усилить /o-nas/otzivy/ верифицированными кейсами, убрать дубли OG и добавить Schema",
+        "target_url": "https://tradingsworld.com/o-nas/otzivy/"
+      },
+      {
+        "keyword": "ликвидность и структура рынка smart money",
+        "cluster": "Smart Money (информационный хаб)",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["AI Overview", "Images"],
+        "recommended_action": "Опубликовать структурированную статью-кластер с таблицами BOS/CHoCH/EQH/EQL и привязкой к словарю",
+        "target_url": "https://tradingsworld.com/base/"
+      },
+      {
+        "keyword": "уровни поддержки и сопротивления в трейдинге",
+        "cluster": "База знаний (теханализ)",
+        "intent": "Informational",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not measured",
+        "serp_features": ["AI Overview", "Images"],
+        "recommended_action": "Сократить Title/Description, добавить автора-эксперта, datePublished/dateModified и JSON-LD Article",
+        "target_url": "https://tradingsworld.com/base/urovni-podderzhki-i-soprotivleniya/"
+      },
+      {
+        "keyword": "книги по smart money трейдингу",
+        "cluster": "Библиотека / Книги",
+        "intent": "Informational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not measured",
+        "serp_features": ["Organic"],
+        "recommended_action": "Связать 152 обзора книг внутренней перелинковкой с хабами Smart Money и убрать дубль /books/ в sitemap",
+        "target_url": "https://tradingsworld.com/books/"
+      },
+      {
+        "keyword": "словарь трейдера термины",
+        "cluster": "Словарь (694 URL)",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not measured",
+        "serp_features": ["AI Overview"],
+        "recommended_action": "Перелинковать 694 термина (91% sitemap сейчас слабо связаны с верхними уровнями) со статьями /base/ и /katalog/",
+        "target_url": "https://tradingsworld.com/base/vocabulary/"
+      },
+      {
+        "keyword": "smart trade assistant индикатор",
+        "cluster": "Торговые индикаторы",
+        "intent": "Transactional",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not measured",
+        "serp_features": ["Organic"],
+        "recommended_action": "Объединить 2 дубля (1 мес и безлимит, сходство 95%) в одну страницу",
+        "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/assistent-smart-trade-assistant-bezlimit/"
+      },
+      {
+        "keyword": "стратегия снайпер трейдинг обучение",
+        "cluster": "Стратегия Снайпер",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Observed in WebSearch citations",
+        "serp_features": ["AI Overview", "Video"],
+        "recommended_action": "Расширить мета-описание спецпредложения «Снайпер Классик» (сейчас 37 символов = Title) и обновить og:image категории (сейчас 313x313)",
+        "target_url": "https://tradingsworld.com/katalog/kurs-snayper/"
+      },
+      {
+        "keyword": "вебинары по трейдингу расписание",
+        "cluster": "Вебинары и мероприятия",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Deindexed (noindex, nofollow)",
+        "serp_features": ["Events"],
+        "recommended_action": "Решить судьбу /webinars/active/ (сейчас noindex, nofollow и 89 слов) и наполнить архив /webinars/past/ (сейчас 1 URL в sitemap-iblock-9.xml)",
+        "target_url": "https://tradingsworld.com/webinars/active/"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "Что такое Smart Money в трейдинге и как работают BOS, CHoCH, Order Block и FVG?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": true,
+        "target_url": "https://tradingsworld.com/",
+        "serp_format": "Direct answer block + comparison table"
+      },
+      {
+        "question": "Есть ли официальный индикатор «Снайпер» для TradingView и как его подключить?",
+        "source_type": "inferred_question",
+        "intent": "Transactional",
+        "funnel_stage": "BOFU",
+        "answered_on_site": false,
+        "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/",
+        "serp_format": "Direct answer block + setup steps"
+      },
+      {
+        "question": "Чем отличаются тарифы Smart Money Start, Pro и Business в «Мире Трейдинга»?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://tradingsworld.com/katalog/kursy-smart-money/",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "Мир Трейдинга (ООО «МИР») — это брокер или онлайн-школа, какие есть лицензии?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://tradingsworld.com/o-nas/license/",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "Как протестировать торговый индикатор Money Hunter SMC перед покупкой?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/indikator-money-hunter-smc-1.0-na-1-mesyats/",
+        "serp_format": "How-to steps"
+      },
+      {
+        "question": "Можно ли научиться трейдингу по Smart Money с нуля и сколько времени это занимает?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": true,
+        "target_url": "https://tradingsworld.com/",
+        "serp_format": "Direct answer block"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Top organic SERP & AI-citation overlap across 3 core category queries (обучение smart money, курсы по трейдингу с нуля, что такое smart money)",
+    "competitors": ["smart-money.trading", "sf.education", "skillbox.ru"],
+    "dimensions": [
+      {
+        "dimension": "Информационный хаб Smart Money (BOS/CHoCH/FVG/OB)",
+        "your_site": "Разрозненные статьи в /base/ и /magazine/ без единого pillar-хаба и без авторов",
+        "competitors": "Структурированные пошаговые методички (smart-money.trading, incrypted, tbank.ru)",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Справочная база (Словарь + Книги)",
+        "your_site": "Сильный актив: 694 термина в словаре + 153 обзора книг + 570 статей",
+        "competitors": "У нишевых школ SMC меньше справочного охвата",
+        "winner": "Your Site"
+      },
+      {
+        "dimension": "Коммерческие карточки и E-E-A-T / Доверие",
+        "your_site": "Дубли карточек (95-96%), пустые мета у «Снайпер TradingView», противоречия NAP, PDF-документы",
+        "competitors": "Чистые коммерческие лендинги, HTML-документы, прозрачные образовательные лицензии (Skillbox, SF Education)",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Собственный софт / индикаторы",
+        "your_site": "Уникальное УТП: Money Hunter SMC, «Снайпер», ProfitBot, Smart Trade Assistant",
+        "competitors": "Классические EdTech-школы не продают собственные торговые индикаторы",
+        "winner": "Your Site"
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Флагманский пошаговый хаб «Smart Money (SMC) от А до Я: структура, ликвидность, OB, FVG»",
+      "gap_type": "Missing page",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "По информационным SMC-запросам ИИ-ответы цитируют smart-money.trading, binance.com, incrypted.com, tbank.ru, но не tradingsworld.com",
+      "recommended_format": "Guide",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Полноценная карточка и гайд по подключению индикатора «Снайпер» для TradingView",
+      "gap_type": "Thin coverage",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "По прямому продуктовому запросу ИИ утверждает, что официального индикатора нет",
+      "recommended_format": "Guide",
+      "priority": "Critical",
+      "effort": "Low"
+    },
+    {
+      "topic": "Сравнительная страница тарифов Smart Money (Start vs Pro vs Business vs VIP) и сравнение индикаторов",
+      "gap_type": "Missing comparison",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Ускоряет выбор, снимает каннибализацию и даёт табличные блоки, хорошо извлекаемые ИИ-поиском",
+      "recommended_format": "Comparison page",
+      "priority": "Medium",
+      "effort": "Low"
+    },
+    {
+      "topic": "HTML-страницы доверия: Редакционная политика, Методология проверки стратегий, Политика конфиденциальности, Уведомление о рисках",
+      "gap_type": "Missing proof",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Критично для YMYL-финансов и нейтрализации негативного фона на отзовиках",
+      "recommended_format": "Guide",
+      "priority": "High",
+      "effort": "Low"
+    }
+  ],
+  "ai_readiness": {
+    "summary": "SSR HTML (2220 слов без JS) и открытый доступ для всех ИИ-краулеров дают хорошую техническую базу, но цитируемость снижена из-за сломанных мета-тегов коммерческих карточек, отсутствия <main>, невалидных дат в Schema, отсутствия авторства на статьях и раздробленности бренда на сателлиты.",
+    "score": 58,
+    "citability_score": 56,
+    "agentic_fraction": "Not measured (local Lighthouse Agentic not run; agent_ux_check heuristic = 68/100)",
+    "llms_txt": "Missing",
+    "crawlers": {
+      "Googlebot": "Allowed (via *)",
+      "OAI-SearchBot": "Allowed (via *)",
+      "Claude-SearchBot": "Allowed (via *)",
+      "PerplexityBot": "Allowed (via *)",
+      "GPTBot": "Allowed (via *)",
+      "ClaudeBot": "Allowed (via *)",
+      "Google-Extended": "Allowed (via *)",
+      "Applebot-Extended": "Allowed (via *)",
+      "CCBot": "Allowed (via *)"
+    }
+  },
+  "assistant_visibility": {
+    "tested_date": "2026-12-29",
+    "recheck_date": "2027-01-28",
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "disclaimer": "Снимок на дату 2026-12-29 через WebSearch Proxy (направленный индикатор, не заменяет платные скраперы живых ИИ-ассистентов; ответы зависят от модели, региона и сессии).",
+    "queries": [
+      {
+        "query": "\"Мир Трейдинга\" обучение трейдингу",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["tradingsworld.com", "youtube.com", "vk.ru", "coinspot.io", "brokertribunal.com"],
+        "factual_errors": "None"
+      },
+      {
+        "query": "\"tradingsworld\" отзывы OR обзор OR обучение трейдингу",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["tradingsworld.com", "coinspot.io", "vklader.ru", "otzovik.com", "bitok.blog", "youtube.com"],
+        "factual_errors": "Упоминается старое написание домена Tradings.world; преобладает негативный/скептический фон внешних обзоров."
+      },
+      {
+        "query": "обучение smart money трейдинг курсы",
+        "query_type": "Category",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["tradingsworld.com", "smart-money.trading", "stepik.org", "afin.online", "smart-mani.ru", "youtube.com"],
+        "factual_errors": "None"
+      },
+      {
+        "query": "лучшие курсы по трейдингу с нуля россия",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["skillbox.ru", "sf.education", "finam.ru", "schoollive.ru", "sostav.ru", "vc.ru"],
+        "factual_errors": "Платформа не попала в подборку."
+      },
+      {
+        "query": "индикатор снайпер для tradingview",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["youtube.com", "etsy.com", "substack.com"],
+        "factual_errors": "ИИ-ответ прямо заявляет, что официального индикатора «Снайпер» для TradingView не существует, несмотря на наличие карточки на tradingsworld.com."
+      },
+      {
+        "query": "что такое smart money в трейдинге ликвидность структура рынка",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["fibalgo.com", "fsr-develop.ru", "binance.com", "hmarkets.com", "incrypted.com", "smart-money.trading", "vc.ru"],
+        "factual_errors": "None"
+      }
+    ]
+  },
+  "offsite_entity": {
+    "canonical_name": "Мир Трейдинга (ООО «МИР»)",
+    "alternate_names": ["TradingsWorld", "Tradings.world", "Мир трейдинга"],
+    "profiles": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/@tradingsworld",
+        "links_to_site": true,
+        "name_match": "Exact",
+        "facts_status": "Aligned",
+        "notes": "На сайте используются 2 разных URL канала (@tradingsworld и /channel/UCIweD7dPU_QlmuxOCautWIA) — стоит унифицировать на @tradingsworld."
+      },
+      {
+        "platform": "VK",
+        "url": "https://vk.com/tradings_world",
+        "links_to_site": true,
+        "name_match": "Split",
+        "facts_status": "Contradicts site",
+        "notes": "В футере раздела /o-nas/* до сих пор стоит ссылка на другую группу https://vk.com/trading_learning."
+      },
+      {
+        "platform": "RuTube",
+        "url": "https://rutube.ru/channel/28119357/",
+        "links_to_site": true,
+        "name_match": "Exact",
+        "facts_status": "Aligned",
+        "notes": "Указан в JSON-LD sameAs."
+      },
+      {
+        "platform": "Telegram",
+        "url": "https://t.me/sniper_ts",
+        "links_to_site": true,
+        "name_match": "Split",
+        "facts_status": "Aligned",
+        "notes": "На главной 3 разных invite-ссылки Telegram (+oPo7..., +lIal..., +mHsJ...) и публичный @sniper_ts в sameAs."
+      },
+      {
+        "platform": "Dzen",
+        "url": "https://dzen.ru",
+        "links_to_site": true,
+        "name_match": "Split",
+        "facts_status": "Stale",
+        "notes": "Официальный блог «Мир трейдинга | Форекс | Онлайн-обучение» есть на Дзене, но не добавлен в Organization sameAs."
+      },
+      {
+        "platform": "TradingView",
+        "url": "https://ru.tradingview.com/u/SuperMoneyHunter/",
+        "links_to_site": true,
+        "name_match": "Mismatch",
+        "facts_status": "Aligned",
+        "notes": "Профиль под псевдонимом SuperMoneyHunter; ссылки с главной содержат партнёрский ?aff_id=149340; не связан в sameAs."
+      },
+      {
+        "platform": "Satellite domains",
+        "url": "https://m-hunter.ru",
+        "links_to_site": false,
+        "name_match": "Split",
+        "facts_status": "Stale",
+        "notes": "Отдельные домены m-hunter.ru и moneyhuntersmc.ru размывают органическую видимость и сущность продукта Money Hunter SMC."
+      }
+    ],
+    "fact_contradictions": [
+      "Офис в JSON-LD и футере: 'ул. Торжковская, д. 5, литера А, офис 5-Н' vs на /o-nas/contacts/: 'офис 30/3, пом. 9-Н' и 'помещ./офис 30'.",
+      "Телефон в основном шаблоне и JSON-LD: '+7 (812) 214-14-41' vs в футере /o-nas/*: '+7 (499) 999-12-24'.",
+      "VK в основном шаблоне и sameAs: 'vk.com/tradings_world' vs в футере /o-nas/*: 'vk.com/trading_learning'."
+    ]
+  },
+  "fix_kit": {
+    "fixes_dir": "fixes/",
+    "unconfirmed_facts": [
+      "TO CONFIRM: Актуальный номер офиса ООО «МИР» (офис 5-Н vs офис 30/3, пом. 9-Н).",
+      "TO CONFIRM: Основной телефон поддержки (+7 812 214-14-41 vs +7 499 999-12-24).",
+      "TO CONFIRM: Актуальная группа VK (vk.com/tradings_world vs vk.com/trading_learning).",
+      "TO CONFIRM: Намеренность noindex/nofollow на /webinars/active/ и /magazine/video/*.",
+      "TO CONFIRM: Точная версия PHP на сервере (сверка с CVE-2026-109618 / CVE-2026-109619).",
+      "TO CONFIRM: Выбор стратегии консолидации дублей карточек Money Hunter SMC и Smart Trade Assistant.",
+      "TO CONFIRM: Статус сателлитных доменов m-hunter.ru и moneyhuntersmc.ru."
+    ],
+    "files": [
+      {
+        "filename": "01-organization-website-schema.jsonld",
+        "type": "jsonld",
+        "title": "Unified Organization + WebSite JSON-LD @graph",
+        "target": "Homepage & all templates <head> (incl. /o-nas/)",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "02-person-trader-schema.jsonld",
+        "type": "jsonld",
+        "title": "ProfilePage + Person JSON-LD (template: Sergey Chistiy)",
+        "target": "/o-nas/trader-* <head>",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "03-robots-and-llms.txt",
+        "type": "txt",
+        "title": "Fixed robots.txt (unblock webp/svg/ico/woff2) + optional llms.txt",
+        "target": "/robots.txt and /llms.txt",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "04-titles-and-descriptions.csv",
+        "type": "csv",
+        "title": "Priority Titles & Meta Descriptions (10 URLs)",
+        "target": "Bitrix iblock SEO fields & Sites24 pages",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "05-copy-and-offsite.md",
+        "type": "md",
+        "title": "NAP alignment, 404/href fixes, GEO answer block & off-site entity plan",
+        "target": "Bitrix templates & social profiles",
+        "impact": "High",
+        "effort": "Medium",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "06-nginx-and-bitrix-perf.md",
+        "type": "md",
+        "title": "Nginx 301/headers/Brotli/cache + Bitrix CWV & Cookie fixes",
+        "target": "Nginx config, php.ini, bitrix/.settings.php",
+        "impact": "High",
+        "effort": "Medium",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "README.md",
+        "type": "md",
+        "title": "Fix Kit deployment guide and TO CONFIRM checklist",
+        "target": "Team review before deployment",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": false
+      }
+    ]
+  },
+  "supplementary": {
+    "backlinks": {
+      "status": "Unmeasured (Common Crawl timed out; no Bing/DataForSEO credentials configured)"
+    },
+    "sxo": {
+      "summary": "Сильные стороны: понятная сегментация каталога, бесплатные вебинары/материалы, словарь и книги. Основные барьеры SXO: мобильный LCP 10.91s, навязчивый exit-intent попап 1.81 МБ на 16/50 страниц, горизонтальный скролл на 23/50 страниц и 3 битые ссылки 404 на ProfitBot."
+    },
+    "visual_mobile": {
+      "seomator_mobile_score": 86,
+      "mobile_cwv": {
+        "lcp_s": 10.91,
+        "fcp_s": 5.69,
+        "ttfb_ms": 3845,
+        "cls": 0.165,
+        "inp": null
+      },
+      "mobile_parity": "5/5 passed (content, title, canonical, structured data, links)",
+      "screenshots_note": "Playwright capture_screenshot.py получил HTTP 403 Forbidden от nginx на дефолтный HeadlessChrome UA; скриншоты отброшены, чтобы не искажать аудит."
+    }
+  },
+  "limitations": [
+    "Из 1462 уникальных URL в sitemap многостраничный краул SEOmator охватил 50 страниц (лимит -m 50); для полного охвата всех 1462 URL рекомендуется отдельный краул или выгрузка из GSC/Яндекс.Вебмастера.",
+    "Многостраничный краул с рендером всех 50 страниц (--crawl -m 50 --cwv) превысил 600s и вызвал временное ограничение nginx (403) из-за параллельных экземпляров Chrome; поэтому 50-страничный краул выполнен по HTTP, а полный браузерный замер CWV/JS/mobile-parity выполнен на главной странице (--cwv --mobile) + Playwright render_page.py.",
+    "Нет подключённых API-ключей Google (GSC, GA4, CrUX, PSI API) и DataForSEO: реальный INP (field CrUX), клики/показы и частотности ключевых слов не измерялись.",
+    "Ссылки на YouTube (youtube.com/@tradingsworld и др.) в SEOmator отмечены как 'domain does not resolve' из-за сетевых ограничений локальной среды аудита, а не по вине сайта — не классифицированы как битые ссылки сайта.",
+    "В текущей рабочей папке проекта исходный код сайта отсутствует (папка пуста); привязка правок выполнена к выявленному стеку (1С-Битрикс, шаблон /local/templates/main/, Bitrix Sites24 /o-nas/, Nginx, PHP).",
+    "Запросы capture_screenshot.py с дефолтным HeadlessChrome UA получили 403 от nginx; визуальная проверка скриншотов не завершена."
+  ],
+  "recheck": {
+    "target_date": "2027-01-28",
+    "checks": [
+      "Повторный запуск seomator audit https://tradingsworld.com --cwv --mobile и сравнение через seomator compare tradingsworld.com (цель: LCP <= 2.5s, CLS <= 0.1).",
+      "Повторный запуск seomator audit https://tradingsworld.com --crawl -m 50 (цель: 0 битых ссылок 404, 0 crawl-blocked-images, 0 дублей Title/Description).",
+      "Проверка transport_check.py и sitemap_discovery.py --expand (цель: Secure/SameSite cookies, 0 дублей в sitemap).",
+      "Валидация обновлённых JSON-LD (Organization+WebSite, Article с ISO datePublished, ProfilePage/Person) в Google Rich Results Test.",
+      "Повторный прогон 6 запросов Search & Entity Grounding Check (цель: появление tradingsworld.com по «индикатор снайпер для tradingview» и рост цитируемости SMC-хаба)."
+    ]
+  },
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes (Quick Wins)",
+        "timeframe": "Дни 1-3",
+        "items": [
+          "Обновить /robots.txt (разблокировать .webp, .avif, .svg, .ico, .woff2, PAGEN_2=, убрать дубли Sitemap)",
+          "Исправить 3 битые ссылки 404 на /katalog/trading-sovetniki/ + 301-редирект /katalog/sovetniki/* в Nginx",
+          "Заменить дубль Title/Description на карточке «Индикатор Снайпер для TradingView» и исправить 9 приоритетных URL из 04-titles-and-descriptions.csv",
+          "Отключить burbon.snow (уберёт дубль jQuery 1.10.0 и 25 snow-img) и сжать PNG-баннер skyweb24.popuppro (1.81 МБ -> <80 КБ WebP) + отключить exit-intent на мобильных",
+          "Устранить дубль /books/ в sitemap-files.xml и заполнить 3 пустых href='' в слайдере трейдеров на главной"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Technical, CWV & Schema Fixes",
+        "timeframe": "Недели 1-2",
+        "items": [
+          "Включить объединение/минификацию CSS и JS в Битрикс, Композитный сайт/кеш Nginx, Brotli и HTTP/2-3, снять lazy с above-the-fold изображений (17 страниц каталога)",
+          "Проставить width/height на изображениях и max-width: 100% (устранение CLS 0.165 и горизонтального скролла на 23/50 страниц)",
+          "Синхронизировать NAP (адрес, телефон, VK) между основным шаблоном и /o-nas/ Sites24 после подтверждения владельца",
+          "Внедрить единый JSON-LD Organization+WebSite на всех шаблонах (включая /o-nas/*), убрать дубли Microdata и двойные OG-теги в Sites24",
+          "Починить невалидный формат datePublished в статьях (ISO 8601), добавить <main> и устранить 2 JS-ошибки null.style",
+          "Объединить 4 дубля Money Hunter SMC 1.0 и 2 дубля Smart Trade Assistant (95-96% сходства)",
+          "Выставить Secure и SameSite=Lax на PHPSESSID и BITRIX_ST_SALE_UID, добавить заголовки COOP/Permissions-Policy/CSP Report-Only, проверить php -v по CVE-2026-109618/109619"
+        ]
+      },
+      {
+        "name": "Phase 3: Content, E-E-A-T, GEO & Internal Linking",
+        "timeframe": "Недели 3-6",
+        "items": [
+          "Добавить блок автора-эксперта, ProfilePage/Person JSON-LD и dateModified на 570 статей /base/ и /magazine/news/",
+          "Создать флагманский SMC-хаб «Smart Money от А до Я» и перелинковать 694 термина словаря и 153 книги с коммерческими разделами",
+          "Опубликовать HTML-версии ключевых правовых документов и Редакционной политики; обновить 5 og:image категорий каталога (с 313x313 до 1200x630)",
+          "Разобраться с noindex/nofollow на /webinars/active/ и /magazine/video/* и консолидировать внешние профили (YouTube, VK, Дзен, TradingView, сателлиты)"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & 30-Day Recheck",
+        "timeframe": "День 30 (2027-01-28) и далее",
+        "items": [
+          "Подключить Google Search Console, Яндекс.Вебмастер и IndexNow для контроля реального CrUX INP/LCP и индексации всех 1462 URL",
+          "Провести контрольный аудит SEOmator (compare) и повторный Search & Entity Grounding Check по 6 запросам"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "raw/",
+    "screenshots_dir": "screenshots/",
+    "fixes_dir": "fixes/"
+  }
+}

@@ -1,0 +1,127 @@
+# ============================================================
+# ЧАСТЬ 1: Исправленный /robots.txt (разблокировка webp/svg/ico/woff2 и PAGEN_2)
+# Сохраняет текущую структуру единой секции User-agent: * (RFC 9309 + Яндекс/Google)
+# ============================================================
+
+User-agent: *
+Disallow: /cgi-bin
+Disallow: /bitrix/
+Disallow: *bitrix_*=
+Disallow: /local/
+Disallow: /*index.php$
+Disallow: /auth/
+Disallow: *auth=
+Disallow: /personal/
+Disallow: *register=
+Disallow: *forgot_password=
+Disallow: *change_password=
+Disallow: *login=
+Disallow: *logout=
+Disallow: */search/
+Disallow: *action=
+Disallow: *print=
+Disallow: *?new=Y
+Disallow: *?edit=
+Disallow: *?preview=
+Disallow: *backurl=
+Disallow: *back_url=
+Disallow: *back_url_admin=
+Disallow: *captcha
+Disallow: */feed
+Disallow: */rss
+Disallow: *?FILTER*=
+Disallow: *?ei=
+Disallow: *?p=
+Disallow: *?q=
+Disallow: *?tags=
+Disallow: *B_ORDER=
+Disallow: *BRAND=
+Disallow: *CLEAR_CACHE=
+Disallow: *ELEMENT_ID=
+Disallow: *price_from=
+Disallow: *price_to=
+Disallow: *PROPERTY_TYPE=
+Disallow: *PROPERTY_WIDTH=
+Disallow: *PROPERTY_HEIGHT=
+Disallow: *PROPERTY_DIA=
+Disallow: *PROPERTY_OPENING_COUNT=
+Disallow: *PROPERTY_SELL_TYPE=
+Disallow: *PROPERTY_MAIN_TYPE=
+Disallow: *PROPERTY_PRICE[*]=
+Disallow: *S_LAST=
+Disallow: *SECTION_ID=
+Disallow: *SECTION[*]=
+Disallow: *SHOWALL=
+Disallow: *SHOW_ALL=
+Disallow: *SHOWBY=
+Disallow: *SORT=
+Disallow: *SPHRASE_ID=
+Disallow: *TYPE=
+Disallow: *utm*=
+Disallow: *openstat=
+Disallow: *from=
+Disallow: /cart
+Disallow: *?set_filter=
+Disallow: *?sub_id=
+Allow: *PAGEN_1=*
+Allow: *PAGEN_2=*
+Disallow: *?*
+Allow: */upload/
+Allow: /bitrix/*.js
+Allow: /bitrix/*.css
+Allow: /bitrix/*.png
+Allow: /bitrix/*.jpg
+Allow: /bitrix/*.jpeg
+Allow: /bitrix/*.gif
+Allow: /bitrix/*.webp
+Allow: /bitrix/*.svg
+Allow: /bitrix/*.woff2
+Allow: /local/*.js
+Allow: /local/*.css
+Allow: /local/*.jpg
+Allow: /local/*.jpeg
+Disallow: /local/templates/main/ajax/
+Allow: /local/*.png
+Allow: /local/*.gif
+Allow: /local/*.webp
+Allow: /local/*.avif
+Allow: /local/*.svg
+Allow: /local/*.ico
+Allow: /local/*.woff
+Allow: /local/*.woff2
+
+# Объединённый Clean-param без дублирования параметров (для Яндекса)
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&sub_id&at_manual&manual_strategia_crypto
+
+# Sitemap: оставляем только главный sitemapindex, т.к. sitemap-vocabulary.xml
+# и sitemap-books.xml уже включены внутрь sitemap.xml
+Sitemap: https://tradingsworld.com/sitemap.xml
+
+
+# ============================================================
+# ЧАСТЬ 2: Опциональный /llms.txt (для не-Google ИИ-систем и Lighthouse Agentic)
+# Важно: Google Search не использует llms.txt для ранжирования и цитирования.
+# ============================================================
+
+# Мир Трейдинга (TradingsWorld)
+> Образовательная и информационно-аналитическая платформа по обучению трейдингу на финансовых рынках (Smart Money, стратегия «Снайпер», алготрейдинг) и разработке торговых индикаторов для TradingView, MT4 и MT5. Юридическое лицо: ООО «МИР» (Санкт-Петербург). Компания оказывает образовательные и консультационные услуги и не является брокером или форекс-дилером.
+
+## Каталог обучения и инструментов
+- [Каталог программ и инструментов](https://tradingsworld.com/katalog/): Все курсы обучения трейдингу, индикаторы и торговые советники
+- [Курсы Smart Money](https://tradingsworld.com/katalog/kursy-smart-money/): Программы обучения концепции Smart Money (Start, Pro, Business, Gold, VIP, Platinum)
+- [Торговые индикаторы](https://tradingsworld.com/katalog/torgovye-indikatory/): Индикатор Money Hunter SMC 1.0, индикатор «Снайпер» для TradingView, Smart Trade Assistant
+- [Торговые советники](https://tradingsworld.com/katalog/trading-sovetniki/): Комплексы автоматической торговли ProfitBot
+- [Курс «Снайпер»](https://tradingsworld.com/katalog/kurs-snayper/): Обучение и индикатор по стратегии «Снайпер»
+- [Онлайн-торговля 2.0](https://tradingsworld.com/katalog/online-torgovlia/onlayn-torgovlya-20/): Практическая онлайн-торговля с наставниками
+
+## База знаний и справочники
+- [База знаний по трейдингу](https://tradingsworld.com/base/): 170+ обучающих руководств по техническому анализу, индикаторам, Price Action и криптовалютам
+- [Словарь трейдера](https://tradingsworld.com/base/vocabulary/): 690+ определений биржевых и финансовых терминов
+- [Журнал и статьи](https://tradingsworld.com/magazine/news/): 390+ аналитических статей, разборов и кейсов по трейдингу
+- [Книги по трейдингу](https://tradingsworld.com/books/): 150+ обзоров и конспектов книг по трейдингу и Smart Money
+
+## О платформе и экспертах
+- [О платформе «Мир Трейдинга»](https://tradingsworld.com/o-nas/): Миссия, команда и лицензии
+- [Трейдеры платформы](https://tradingsworld.com/o-nas/traders/): Профили практикующих трейдеров и наставников
+- [Отзывы клиентов](https://tradingsworld.com/o-nas/otzivy/): Разбор отзывов и опыта учеников
+- [Контакты и реквизиты](https://tradingsworld.com/o-nas/contacts/): Юридический адрес ООО «МИР», телефон и почта поддержки

@@ -1,0 +1,76 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tradingsworld.com/#organization",
+      "name": "Мир Трейдинга",
+      "alternateName": [
+        "TradingsWorld",
+        "Мир трейдинга"
+      ],
+      "legalName": "ООО «МИР»",
+      "url": "https://tradingsworld.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://tradingsworld.com/#logo",
+        "url": "https://tradingsworld.com/images/logo_big.png"
+      },
+      "email": "info@tradingsworld.com",
+      "telephone": "+78122141441",
+      "taxID": "7814409821",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "ОГРН",
+          "value": "1089847225820"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "КПП",
+          "value": "781401001"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "197342",
+        "addressCountry": "RU",
+        "addressLocality": "Санкт-Петербург",
+        "streetAddress": "ул. Торжковская, д. 5, литера А, офис 5-Н"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "telephone": "+78122141441",
+        "email": "info@tradingsworld.com",
+        "areaServed": "RU",
+        "availableLanguage": "Russian"
+      },
+      "sameAs": [
+        "https://vk.com/tradings_world",
+        "https://www.youtube.com/@tradingsworld",
+        "https://rutube.ru/channel/28119357/",
+        "https://t.me/sniper_ts",
+        "https://max.ru/channel_tradings_world"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tradingsworld.com/#website",
+      "url": "https://tradingsworld.com/",
+      "name": "Мир Трейдинга",
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://tradingsworld.com/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://tradingsworld.com/search/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}

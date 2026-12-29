@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO-аудит и план роста — tradingsworld.com («Мир Трейдинга»)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-canvas: #F5F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDF1F6;
+  --bg-code: #0F172A;
+  --ink-primary: #0F1F2E;
+  --ink-secondary: #475569;
+  --ink-muted: #5B6B7C;
+  --border: #DCE3EC;
+  --border-strong: #CBD5E1;
+  --accent: #0B6E4F;
+  --accent-hover: #08563E;
+  --accent-soft: #E6F4EF;
+  --accent-ink: #074F38;
+  --crit: #B91C1C;
+  --crit-bg: #FEF2F2;
+  --crit-bd: #FECACA;
+  --high: #9A3412;
+  --high-bg: #FFF7ED;
+  --high-bd: #FED7AA;
+  --med: #1D4ED8;
+  --med-bg: #EFF6FF;
+  --med-bd: #BFDBFE;
+  --low: #334155;
+  --low-bg: #F1F5F9;
+  --low-bd: #CBD5E1;
+  --good: #0B6E4F;
+  --good-bg: #ECFDF5;
+  --good-bd: #A7F3D0;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --sidebar-w: 268px;
+  --topbar-h: 60px;
+  --font-sans: 'Golos Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0B1219;
+  --bg-surface: #121D28;
+  --bg-subtle: #1A2836;
+  --bg-code: #080E14;
+  --ink-primary: #EDF2F7;
+  --ink-secondary: #B0C0D0;
+  --ink-muted: #8FA3B8;
+  --border: #233446;
+  --border-strong: #324961;
+  --accent: #10B981;
+  --accent-hover: #34D399;
+  --accent-soft: #0D2E25;
+  --accent-ink: #6EE7B7;
+  --crit: #FCA5A5;
+  --crit-bg: #2B1316;
+  --crit-bd: #7F1D1D;
+  --high: #FDBA74;
+  --high-bg: #2B1B10;
+  --high-bd: #7C2D12;
+  --med: #93C5FD;
+  --med-bg: #11223A;
+  --med-bd: #1E3A8A;
+  --low: #CBD5E1;
+  --low-bg: #1E293B;
+  --low-bd: #334155;
+  --good: #6EE7B7;
+  --good-bg: #0D2E25;
+  --good-bd: #065F46;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Accessibility focus */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--topbar-h);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 12px;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.menu-toggle {
+  display: none;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .brand-mark { color: #06281E; }
+.brand-info { min-width: 0; }
+.brand-title {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--bg-subtle); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .btn-primary { color: #05251B; font-weight: 600; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* Layout Shell */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: calc(100vh - var(--topbar-h));
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  padding: 18px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav-link:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.nav-badge {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+.nav-link.active .nav-badge {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .nav-link.active .nav-badge { color: #05251B; }
+
+.sidebar-progress {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.sp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sp-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--border);
+  overflow: hidden;
+}
+.sp-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.25s ease;
+}
+.sp-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Main Workspace */
+.main {
+  padding: 32px 40px 80px;
+  max-width: 1120px;
+  width: 100%;
+  min-width: 0;
+}
+.section {
+  scroll-margin-top: calc(var(--topbar-h) + 24px);
+  margin-bottom: 52px;
+}
+.section-head {
+  margin-bottom: 20px;
+}
+.section-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.section-desc {
+  margin: 0;
+  color: var(--ink-secondary);
+  max-width: 72ch;
+  font-size: 15px;
+}
+
+/* Panel / Surface */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  min-width: 0;
+  max-width: 100%;
+}
+.panel + .panel { margin-top: 16px; }
+.panel-title {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Overview Top Block */
+.verdict-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.verdict-h1 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+.verdict-lead {
+  margin: 0 0 16px;
+  color: var(--ink-secondary);
+  font-size: 15.5px;
+  max-width: 68ch;
+}
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+.lever-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--good-bd);
+  color: var(--ink-primary);
+  font-size: 14.5px;
+}
+.lever-box strong { color: var(--accent-ink); }
+
+/* Score Stack */
+.score-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.score-primary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.gauge-wrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+.gauge-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.gauge-val { font-size: 22px; font-weight: 700; line-height: 1; }
+.gauge-max { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+.score-subrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.score-mini {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+.score-mini-val {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.score-mini-lbl { font-size: 12.5px; color: var(--ink-secondary); margin-top: 2px; }
+.score-note { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+
+/* Pills / Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.b-critical { background: var(--crit-bg); color: var(--crit); border-color: var(--crit-bd); }
+.b-high { background: var(--high-bg); color: var(--high); border-color: var(--high-bd); }
+.b-medium { background: var(--med-bg); color: var(--med); border-color: var(--med-bd); }
+.b-low { background: var(--low-bg); color: var(--low); border-color: var(--low-bd); }
+.b-good { background: var(--good-bg); color: var(--good); border-color: var(--good-bd); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.tab-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tab-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+.tab-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+[data-theme="dark"] .tab-btn.active { color: #05251B; }
+
+/* Category Bars */
+.cat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cat-row {
+  display: grid;
+  grid-template-columns: 255px minmax(120px, 1fr) 72px;
+  gap: 14px;
+  align-items: center;
+}
+.cat-name { font-size: 14px; font-weight: 600; }
+.cat-weight { font-size: 12px; color: var(--ink-muted); font-weight: 400; white-space: nowrap; }
+.bar-track {
+  height: 12px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+.cat-score {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.cat-takeaway {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-top: -6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+
+/* CWV Visual Scales */
+.cwv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.cwv-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  background: var(--bg-surface);
+}
+.cwv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.cwv-name { font-weight: 700; font-size: 15px; }
+.cwv-val {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cwv-scale {
+  position: relative;
+  height: 10px;
+  border-radius: 99px;
+  display: grid;
+  grid-template-columns: 30% 25% 45%;
+  overflow: visible;
+  margin: 14px 0 8px;
+}
+.cwv-z-good { background: #10B981; border-radius: 99px 0 0 99px; }
+.cwv-z-warn { background: #F59E0B; }
+.cwv-z-poor { background: #EF4444; border-radius: 0 99px 99px 0; }
+.cwv-pin {
+  position: absolute;
+  top: -5px;
+  width: 6px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--ink-primary);
+  border: 2px solid var(--bg-surface);
+  transform: translateX(-50%);
+}
+.cwv-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.cwv-explain {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* Bloat Breakdown */
+.bloat-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.bloat-item {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.bloat-num {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.bloat-lbl { font-size: 13px; color: var(--ink-secondary); margin-top: 4px; }
+
+/* Filter Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.search-input {
+  flex: 1 1 220px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 14px;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pill-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+.pill-btn.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-surface);
+}
+
+/* Findings Accordion */
+.finding-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.finding-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.finding-summary {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--ink-primary);
+  font-family: inherit;
+}
+.finding-summary:hover { background: var(--bg-subtle); }
+.finding-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.finding-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.finding-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.finding-chev {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  transition: transform 0.2s ease;
+}
+.finding-item.open .finding-chev { transform: rotate(180deg); }
+.finding-body {
+  display: none;
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border);
+}
+.finding-item.open .finding-body { display: block; }
+.finding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.f-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 13.5px;
+}
+.f-box-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.f-box p { margin: 0; color: var(--ink-primary); }
+
+/* Checklist Steps */
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.step-card.done {
+  opacity: 0.72;
+  background: var(--bg-subtle);
+}
+.step-card.done .step-title { text-decoration: line-through; }
+.step-check {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.step-title {
+  margin: 4px 0 6px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.step-desc {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+.step-foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  font-size: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.step-foot span { color: var(--ink-muted); font-weight: 600; display: block; margin-bottom: 2px; font-size: 12px; }
+
+/* Tables */
+.table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+th {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-weight: 600;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: 0; }
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  word-break: break-word;
+}
+
+/* NAP Conflict Callout */
+.nap-conflict {
+  background: var(--crit-bg);
+  color: var(--crit);
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* Code Workbench */
+.code-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-code);
+}
+.code-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #162231;
+  border-bottom: 1px solid #25364A;
+  color: #E2E8F0;
+  font-size: 13px;
+}
+.code-pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  max-height: 480px;
+  color: #E2E8F0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+/* Owner Decisions (TO CONFIRM) */
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.decision-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: var(--bg-surface);
+}
+.decision-q { font-weight: 600; font-size: 14.5px; margin-bottom: 10px; }
+.radio-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+.radio-opt:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+.radio-opt input { margin-top: 3px; accent-color: var(--accent); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Mobile Drawer Overlay */
+.drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 31, 46, 0.45);
+  z-index: 55;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .shell { grid-template-columns: 1fr; }
+  .menu-toggle { display: inline-flex; }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: var(--topbar-h);
+    bottom: 0;
+    width: 280px;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .drawer-backdrop.open { display: block; }
+  .main { padding: 24px 20px 64px; }
+  .verdict-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .cwv-grid, .bloat-list, .finding-grid, .step-foot, .decision-grid { grid-template-columns: 1fr; }
+  .cat-row { grid-template-columns: 1fr 56px; }
+  .bar-track { grid-column: 1 / -1; order: 3; }
+  .verdict-h1 { font-size: 23px; }
+  .topbar { padding: 0 10px; gap: 8px; }
+  .panel { padding: 16px; }
+  .main { padding: 18px 14px 56px; }
+  .btn { padding: 0 10px; font-size: 13px; }
+  .btn-label-hide, .mobile-hide { display: none; }
+}
+
+/* Print */
+@media print {
+  .topbar, .sidebar, .toolbar, .tabs, .btn, .toast { display: none !important; }
+  .shell { display: block; }
+  .main { padding: 0; max-width: none; }
+  .finding-body { display: block !important; }
+  .panel, .finding-item, .step-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body data-ready="0">
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть навигацию" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="brand-mark" aria-hidden="true">МТ</div>
+    <div class="brand-info">
+      <div class="brand-title">SEO-аудит tradingsworld.com</div>
+      <div class="brand-sub">«Мир Трейдинга» — 29.12.2026 (SEOmator 8.1 + Claude SEO 3.0)</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" id="themeToggle" type="button" aria-label="Переключить тему">
+      <span id="themeIcon" aria-hidden="true">☾</span>
+      <span class="btn-label-hide" id="themeLabel">Тёмная тема</span>
+    </button>
+    <button class="btn mobile-hide" type="button" onclick="window.print()">
+      <span class="btn-label-hide">Печать / PDF</span>
+      <span aria-hidden="true">⎙</span>
+    </button>
+    <a class="btn mobile-hide" href="seomator-report.html" target="_blank" rel="noopener">SEOmator HTML</a>
+    <a class="btn btn-primary" href="#plan">План</a>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Разделы отчёта">
+    <nav>
+      <ul class="nav-list" id="navList">
+        <li><a class="nav-link active" href="#overview">Обзор и диагноз <span class="nav-badge">61.4</span></a></li>
+        <li><a class="nav-link" href="#cwv">Скорость и CWV <span class="nav-badge">10.9s</span></a></li>
+        <li><a class="nav-link" href="#findings">Все находки <span class="nav-badge">15</span></a></li>
+        <li><a class="nav-link" href="#plan">План внедрения <span class="nav-badge" id="navPlanBadge">0/12</span></a></li>
+        <li><a class="nav-link" href="#technical">ТехSEO, Sitemap, Защита</a></li>
+        <li><a class="nav-link" href="#content">Контент, NAP и 13 шаблонов</a></li>
+        <li><a class="nav-link" href="#schema">Микроразметка Schema</a></li>
+        <li><a class="nav-link" href="#geo">GEO / ИИ-поиск и Конкуренты</a></li>
+        <li><a class="nav-link" href="#keywords">Семантика (15 кластеров)</a></li>
+        <li><a class="nav-link" href="#fixkit">Готовые правки Fix Kit <span class="nav-badge">6</span></a></li>
+        <li><a class="nav-link" href="#confirm">Решения владельца <span class="nav-badge">7</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-progress">
+      <div class="sp-top">
+        <span>Прогресс плана</span>
+        <span id="sidebarProgressText">0 из 12</span>
+      </div>
+      <div class="sp-bar"><div class="sp-fill" id="sidebarProgressFill"></div></div>
+      <div class="sp-note">Отметки сохраняются в этом браузере автоматически.</div>
+      <a class="btn" href="seomator-report.html" target="_blank" rel="noopener" style="width:100%;margin-top:10px;min-height:36px;font-size:13px;">Открыть SEOmator HTML</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- 1. OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="verdict-grid">
+        <div class="panel">
+          <div class="meta-strip">
+            <span class="chip">1С-Битрикс + Sites24 + Nginx + PHP</span>
+            <span class="chip">1 462 URL в sitemap</span>
+            <span class="chip">Обойдено: 50 стр. + 13 шаблонов</span>
+            <span class="chip">YMYL-тематика: Финансы</span>
+          </div>
+          <h1 class="verdict-h1">Сильная контентная база тормозится мобильной скоростью, дублями каталога и блокировками в robots.txt</h1>
+          <p class="verdict-lead">
+            У tradingsworld.com уже есть качественный SSR HTML (2 206 слов без JS), 1 462 живые страницы (словарь на 694 термина, 570 статей, 153 обзора книг) и чистый HTTPS. Но рост органики и цитируемости в ИИ прямо сейчас упирается в 5 конкретных проблем, большинство из которых закрывается за 1–2 недели без редизайна сайта.
+          </p>
+          <div class="lever-box">
+            <strong>Главный рычаг роста:</strong> разблокировать WebP/SVG/шрифты в robots.txt, починить 3 ссылки 404 и дубли карточек каталога (включая «Индикатор Снайпер для TradingView»), убрать 1.81 МБ PNG-попап и дубль jQuery, включить кеширование Битрикс и подписать 570 статей существующими 7 профилями трейдеров.
+          </div>
+        </div>
+
+        <div class="panel score-stack">
+          <div class="score-primary">
+            <div class="gauge-wrap" aria-label="Оценка Claude SEO 61.4 из 100">
+              <svg viewBox="0 0 100 100" width="88" height="88">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--border)" stroke-width="9"/>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#D97706" stroke-width="9"
+                        stroke-dasharray="263.89" stroke-dashoffset="101.86"
+                        stroke-linecap="round" transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="gauge-num">
+                <span class="gauge-val">61.4</span>
+                <span class="gauge-max">из 100</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:15px;">Claude SEO Health Score</div>
+              <div style="font-size:13px;color:var(--ink-secondary);margin-top:3px;">Строгая взвешенная оценка с учётом YMYL-финансов, мобильного CWV и GEO.</div>
+            </div>
+          </div>
+
+          <div class="score-subrow">
+            <div class="score-mini">
+              <div class="score-mini-val">87 <span style="font-size:13px;font-weight:600;color:var(--good);">Grade B</span></div>
+              <div class="score-mini-lbl">SEOmator 50 стр. (HTTP)<br>13 367 pass / 557 fail</div>
+            </div>
+            <div class="score-mini">
+              <div class="score-mini-val">86 <span style="font-size:13px;font-weight:600;color:var(--high);">Perf 52</span></div>
+              <div class="score-mini-lbl">SEOmator Главная<br>(--cwv --mobile, Chrome)</div>
+            </div>
+          </div>
+
+          <div class="score-note">
+            Почему оценки различаются: SEOmator усредняет 398 общих технических правил (где i18n, legal и HTML дают 100/100), а Claude SEO сильнее штрафует за мобильный LCP 10.91s, дубли каталога и отсутствие авторства на YMYL-статьях.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+          <h2 class="panel-title" style="margin:0;">Здоровье сайта по категориям</h2>
+          <div class="filter-pills" role="tablist">
+            <button class="pill-btn active" type="button" data-catview="claude">Claude SEO (7 категорий)</button>
+            <button class="pill-btn" type="button" data-catview="seomator">SEOmator (все 20 категорий)</button>
+          </div>
+        </div>
+        <div id="catViewClaude" class="cat-bars"></div>
+        <div id="catViewSeomator" class="table-wrap" style="display:none;"></div>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h2 class="panel-title">Честные границы и охват аудита</h2>
+        <div class="finding-grid" style="margin-top:0;">
+          <div class="f-box">
+            <div class="f-box-lbl">Что реально замерено</div>
+            <p>Полный обход 50 страниц в SEOmator (HTTP), браузерный мобильный CWV и mobile-parity на главной в Chrome 159, глубокий разбор 13 шаблонов в Claude SEO, разбор всех 7 XML-карт (1 462 уникальных URL, 25/25 выборочных URL отдали HTTP 200), проверка TLS/заголовков/cookies, Agent-UX и 6-запросный тест GEO.</p>
+          </div>
+          <div class="f-box">
+            <div class="f-box-lbl">Что не измерялось (без догадок)</div>
+            <p>Реальный полевой INP (CrUX), клики/показы и частотности запросов не измерялись без API-ключей GSC/GA4/DataForSEO. Краул всех 50 страниц с Chrome на каждую вызвал временный nginx 403 (>600s), а дефолтный HeadlessChrome получил 403 (скриншоты отброшены). YouTube-ссылки не отнесены к битым (локальный DNS).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CORE WEB VITALS -->
+    <section class="section" id="cwv">
+      <div class="section-head">
+        <h2 class="section-title">Скорость загрузки и Core Web Vitals (мобильная главная)</h2>
+        <p class="section-desc">Реальные замеры в Google Chrome 159 с мобильным профилем (SEOmator --cwv --mobile). Именно здесь скрыта главная потеря конверсии и позиций.</p>
+      </div>
+
+      <div class="cwv-grid">
+        <div class="cwv-card">
+          <div class="cwv-top">
+            <span class="cwv-name">LCP (Главный экран)</span>
+            <span class="badge b-critical">Провал ×4.4</span>
+          </div>
+          <div class="cwv-val" style="color:var(--crit);">10.91 s</div>
+          <div class="cwv-scale" aria-hidden="true">
+            <div class="cwv-z-good"></div><div class="cwv-z-warn"></div><div class="cwv-z-poor"></div>
+            <div class="cwv-pin" style="left:96%;"></div>
+          </div>
+          <div class="cwv-meta"><span>Норма ≤ 2.5 s</span><span>Порог Poor &gt; 4.0 s</span></div>
+          <p class="cwv-explain">Нет preload и fetchpriority="high" на главном изображении, 11+ блокирующих CSS-файлов в head, тяжёлые бандлы JS и отсутствие страничного кеша Битрикс.</p>
+        </div>
+
+        <div class="cwv-card">
+          <div class="cwv-top">
+            <span class="cwv-name">FCP (Первая отрисовка)</span>
+            <span class="badge b-critical">Провал ×3.2</span>
+          </div>
+          <div class="cwv-val" style="color:var(--crit);">5.69 s</div>
+          <div class="cwv-scale" aria-hidden="true">
+            <div class="cwv-z-good"></div><div class="cwv-z-warn"></div><div class="cwv-z-poor"></div>
+            <div class="cwv-pin" style="left:92%;"></div>
+          </div>
+          <div class="cwv-meta"><span>Норма ≤ 1.8 s</span><span>Порог Poor &gt; 3.0 s</span></div>
+          <p class="cwv-explain">Браузер ждёт загрузки 21–29 необъединённых CSS-файлов, шрифтов и 215 КБ HTML, прежде чем показать первый пиксель текста.</p>
+        </div>
+
+        <div class="cwv-card">
+          <div class="cwv-top">
+            <span class="cwv-name">TTFB (Ответ сервера)</span>
+            <span class="badge b-critical">Мобильный 3.85 s</span>
+          </div>
+          <div class="cwv-val" style="color:var(--crit);">3 845 ms</div>
+          <div class="cwv-scale" aria-hidden="true">
+            <div class="cwv-z-good"></div><div class="cwv-z-warn"></div><div class="cwv-z-poor"></div>
+            <div class="cwv-pin" style="left:90%;"></div>
+          </div>
+          <div class="cwv-meta"><span>Норма ≤ 800 ms</span><span>Прямой curl: 195–336 ms</span></div>
+          <p class="cwv-explain">На тёплом кеше сервер отвечает быстро (0.2–0.33 с), но отдаёт Cache-Control: private, max-age=0 и стартует PHP-сессию каждому гостю без Композитного кеша.</p>
+        </div>
+
+        <div class="cwv-card">
+          <div class="cwv-top">
+            <span class="cwv-name">CLS (Сдвиг макета)</span>
+            <span class="badge b-high">Нужно улучшить</span>
+          </div>
+          <div class="cwv-val" style="color:var(--high);">0.165</div>
+          <div class="cwv-scale" aria-hidden="true">
+            <div class="cwv-z-good"></div><div class="cwv-z-warn"></div><div class="cwv-z-poor"></div>
+            <div class="cwv-pin" style="left:46%;"></div>
+          </div>
+          <div class="cwv-meta"><span>Норма ≤ 0.10</span><span>Порог Poor &gt; 0.25</span></div>
+          <p class="cwv-explain">48 из 71 изображения на главной без атрибутов width/height + динамическая вставка снежинок burbon.snow и гирлянды (garland-strip.webp, 179 КБ).</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h3 class="panel-title">Откуда берётся лишний вес на каждой странице (подтверждено на 13 из 13 шаблонов)</h3>
+        <div class="bloat-list">
+          <div class="bloat-item">
+            <div class="bloat-num">1 810 КБ</div>
+            <div class="bloat-lbl">Один несжатый PNG-баннер попапа skyweb24.popuppro + 186 КБ его CSS/JS в head.</div>
+          </div>
+          <div class="bloat-item">
+            <div class="bloat-num">1 184 KiB JS</div>
+            <div class="bloat-lbl">Неиспользуемый JavaScript при загрузке (26 файлов), плюс дубль jQuery 1.10.0 на 33/50 стр.</div>
+          </div>
+          <div class="bloat-item">
+            <div class="bloat-num">381 KiB CSS</div>
+            <div class="bloat-lbl">Неиспользуемый CSS (21 файл). Объединение и минификация в Битрикс не включены.</div>
+          </div>
+          <div class="bloat-item">
+            <div class="bloat-num">17 из 50 стр.</div>
+            <div class="bloat-lbl">Ошибочный loading="lazy" на изображениях первого экрана в каталоге — напрямую бьёт по LCP.</div>
+          </div>
+          <div class="bloat-item">
+            <div class="bloat-num">23 из 50 стр.</div>
+            <div class="bloat-lbl">Горизонтальный скролл на мобильных (фото width="450" и фиксированные iframe) + 16/50 exit-intent.</div>
+          </div>
+          <div class="bloat-item">
+            <div class="bloat-num">5 из 5 Pass</div>
+            <div class="bloat-lbl">Мобильный паритет (контент, Title, canonical, Schema, ссылки) совпадает с десктопом. INP — не измерен без CrUX.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ALL FINDINGS -->
+    <section class="section" id="findings">
+      <div class="section-head">
+        <h2 class="section-title">Реестр всех находок и ошибок</h2>
+        <p class="section-desc">Фильтруйте по критичности или ищите по ключевому слову. Нажмите на любую карточку, чтобы увидеть объяснение простыми словами, точные URL и способ проверки.</p>
+      </div>
+
+      <div class="toolbar">
+        <input class="search-input" id="findingSearch" type="search" placeholder="Поиск по находкам (например: robots, 404, Снайпер, NAP, jQuery)..." aria-label="Поиск по находкам">
+        <div class="filter-pills" id="findingFilters">
+          <button class="pill-btn active" type="button" data-sev="all">Все (15)</button>
+          <button class="pill-btn" type="button" data-sev="critical">Критично (6)</button>
+          <button class="pill-btn" type="button" data-sev="high">Высокий (6)</button>
+          <button class="pill-btn" type="button" data-sev="medium">Средний (2)</button>
+          <button class="pill-btn" type="button" data-sev="low">Низкий (1)</button>
+        </div>
+      </div>
+
+      <div class="finding-list" id="findingList"></div>
+    </section>
+
+    <!-- 4. INTERACTIVE ACTION PLAN -->
+    <section class="section" id="plan">
+      <div class="section-head">
+        <h2 class="section-title">Пошаговый план внедрения (интерактивный чек-лист)</h2>
+        <p class="section-desc">Отмечайте выполненные задачи — прогресс сохраняется в браузере. Включите фильтр «Быстрые победы», чтобы увидеть задачи на 1–2 дня с максимальным эффектом.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="planFilters">
+          <button class="pill-btn active" type="button" data-plan="all">Все 12 шагов</button>
+          <button class="pill-btn" type="button" data-plan="quick">Быстрые победы (1–2 дня)</button>
+          <button class="pill-btn" type="button" data-plan="critical">Критично</button>
+          <button class="pill-btn" type="button" data-plan="high">Высокий</button>
+          <button class="pill-btn" type="button" data-plan="medium">Средний / Низкий</button>
+        </div>
+        <button class="btn" id="resetPlanBtn" type="button">Сбросить отметки</button>
+      </div>
+
+      <div class="step-list" id="stepList"></div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3 class="panel-title">Контрольная перепроверка через 30 дней (целевая дата: 28.01.2027)</h3>
+        <div class="finding-grid" style="margin-top:0;">
+          <div class="f-box">
+            <div class="f-box-lbl">Команды повторного замера</div>
+            <p class="mono">seomator audit https://tradingsworld.com --cwv --mobile --format llm<br>seomator audit https://tradingsworld.com --crawl -m 50 --format llm<br>seomator compare tradingsworld.com</p>
+          </div>
+          <div class="f-box">
+            <div class="f-box-lbl">Целевые KPI успеха</div>
+            <p>Performance ≥ 85, LCP ≤ 2.5s, CLS ≤ 0.1, 0 заблокированных картинок, 0 ссылок 404, 0 дублей Title/Desc и 95% дублей индикаторов, Agent-UX ≥ 90/100, появление сайта в ИИ-ответах по «индикатор снайпер для tradingview».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TECHNICAL, SITEMAP, ROBOTS, SECURITY -->
+    <section class="section" id="technical">
+      <div class="section-head">
+        <h2 class="section-title">Техническое SEO, Sitemap, Robots и Безопасность</h2>
+        <p class="section-desc">Первичные данные из sitemap_discovery.py (--expand), transport_check.py и анализа живого robots.txt.</p>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Структура XML-карт сайта (1 462 уникальных URL в 7 дочерних картах)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Файл карты</th><th>Раздел сайта</th><th>URL</th><th>Вес</th><th>Диапазон lastmod</th><th>Статус проверки</th></tr>
+            </thead>
+            <tbody id="sitemapTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Диагностика robots.txt (почему режутся ресурсы в /local/)</h3>
+        <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:14px;">После чистки 09.09.2026 в robots.txt осталась директива Disallow: /local/, а в исключениях Allow перечислены только .js, .css, .jpg, .jpeg, .png, .gif. Все современные форматы оказались заблокированы:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Тип ресурса</th><th>Реальные файлы на сайте</th><th>Сейчас в robots.txt</th><th>Исправление в Fix Kit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Логотип и баннеры WebP</td><td class="mono">/local/ny/img/logo-ny.webp, garland-strip.webp</td><td><span class="badge b-critical">Заблокировано</span></td><td class="mono">Allow: /local/*.webp и *.avif</td></tr>
+              <tr><td>SVG-фавикон и иконки</td><td class="mono">/local/templates/main/images/favicon.svg, icon-vk.svg...</td><td><span class="badge b-critical">Заблокировано</span></td><td class="mono">Allow: /local/*.svg и *.ico</td></tr>
+              <tr><td>Шрифты Montserrat</td><td class="mono">/local/templates/main/fonts/montserrat-*.woff2 (4 файла)</td><td><span class="badge b-critical">Заблокировано</span></td><td class="mono">Allow: /local/*.woff2 и *.woff</td></tr>
+              <tr><td>Пагинация Битрикс</td><td class="mono">?PAGEN_1= (разрешён), ?PAGEN_2= (закрыт *?*)</td><td><span class="badge b-high">Частично закрыт</span></td><td class="mono">Allow: *PAGEN_2=*</td></tr>
+              <tr><td>Sitemap и Clean-param</td><td class="mono">Дублируются sitemap-vocabulary.xml и sitemap-books.xml</td><td><span class="badge b-medium">Избыточно</span></td><td class="mono">Оставить один Sitemap: sitemap.xml</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">HTTPS, заголовки безопасности, Cookies и стек PHP</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Проверка</th><th>Фактическое состояние</th><th>Статус</th><th>Рекомендация</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>TLS и сертификат</td><td>TLS 1.3 (TLS_AES_256_GCM_SHA384), GlobalSign *.tradingsworld.com, 96 дней до 05.04.2027</td><td><span class="badge b-good">Отлично</span></td><td>Контролировать автопродление</td></tr>
+              <tr><td>Редиректы HTTP / www</td><td>HTTP → HTTPS (301, 1 хоп), www → non-www (301, 1 хоп)</td><td><span class="badge b-good">Отлично</span></td><td>Добавить 301 для /katalog/sovetniki/*</td></tr>
+              <tr><td>Cookies PHPSESSID и BITRIX_ST_SALE_UID</td><td>HttpOnly есть, но отсутствуют Secure и SameSite</td><td><span class="badge b-high">Исправить</span></td><td>Включить Secure + SameSite=Lax в php.ini и Битрикс</td></tr>
+              <tr><td>Заголовки безопасности</td><td>Есть X-Content-Type-Options, X-Frame-Options, Referrer-Policy, HSTS; нет CSP, COOP, Permissions-Policy, includeSubDomains</td><td><span class="badge b-medium">Дополнить</span></td><td>Добавить заголовки Nginx (CSP начать с Report-Only)</td></tr>
+              <tr><td>Серверный PHP (CVE-2026-109618 / 109619)</td><td>Стек PHP подтверждён по PHPSESSID, точная версия скрыта</td><td><span class="badge b-medium">Проверить</span></td><td>Выполнить php -v и сверить с фиксами 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35</td></tr>
+              <tr><td>WAF / Nginx 403</td><td>Дефолтный HeadlessChrome получает 403; зарубежный VPN IP ранее получал таймаут</td><td><span class="badge b-medium">Проверить</span></td><td>Убедиться по логам, что не блокируются зарубежные IP Googlebot</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTENT, NAP, 13 TEMPLATES -->
+    <section class="section" id="content">
+      <div class="section-head">
+        <h2 class="section-title">Контент, E-E-A-T, противоречия NAP и разбор 13 шаблонов</h2>
+        <p class="section-desc">Финансовый трейдинг — строгая YMYL-тематика. Противоречия в реквизитах и анонимность 570 статей напрямую ограничивают доверие поиска.</p>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Обнаруженные противоречия NAP внутри самого сайта</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Параметр</th><th>Основной шаблон (/ , /katalog/, /base/) + JSON-LD</th><th>Раздел /o-nas/* (Bitrix Sites24)</th><th>Риск</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Адрес офиса</strong></td>
+                <td>ул. Торжковская, д. 5, литера А, <span class="nap-conflict">офис 5-Н</span></td>
+                <td>Текст /o-nas/contacts/: <span class="nap-conflict">офис 30/3, пом. 9-Н</span> и <span class="nap-conflict">помещ./офис 30</span> (а в футере той же страницы — офис 5-Н!)</td>
+                <td><span class="badge b-critical">Конфликт NAP</span></td>
+              </tr>
+              <tr>
+                <td><strong>Телефон</strong></td>
+                <td><span class="nap-conflict">+7 (812) 214-14-41</span></td>
+                <td>Футер всех страниц /o-nas/*: <span class="nap-conflict">+7 (499) 999-12-24</span></td>
+                <td><span class="badge b-high">Конфликт NAP</span></td>
+              </tr>
+              <tr>
+                <td><strong>Группа ВКонтакте</strong></td>
+                <td><span class="nap-conflict">vk.com/tradings_world</span></td>
+                <td>Футер всех страниц /o-nas/*: <span class="nap-conflict">vk.com/trading_learning</span></td>
+                <td><span class="badge b-high">Раскол сущности</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Детальный разбор 13 проверенных шаблонов (Claude SEO)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Шаблон</th><th>URL</th><th>Title / Desc</th><th>H1</th><th>Слов</th><th>Schema</th><th>Ключевые проблемы</th></tr>
+            </thead>
+            <tbody id="templatesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SCHEMA -->
+    <section class="section" id="schema">
+      <div class="section-head">
+        <h2 class="section-title">Микроразметка Schema.org</h2>
+        <p class="section-desc">Сейчас на сайте одновременно работают JSON-LD и Microdata, местами дублируя и ломая друг друга.</p>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Тип страницы</th><th>Что есть сейчас</th><th>Найденные ошибки</th><th>Что внедрить</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Главная (/)</strong></td>
+                <td>JSON-LD Organization + Microdata Organization, WebSite, SearchAction, Article</td>
+                <td>Дубль Organization; WebSite URL с двойным слешем (tradingsworld.com//); относительный SearchAction; datePublished не в ISO (29.12.2026)</td>
+                <td>Единый JSON-LD @graph (Organization + WebSite) из Fix Kit, убрать дубль Microdata</td>
+              </tr>
+              <tr>
+                <td><strong>Курсы (/katalog/kursy-*)</strong></td>
+                <td>JSON-LD Organization + ["Product", "Course"] + Microdata BreadcrumbList</td>
+                <td>На Smart Money Pro указан educationalLevel="Начинающий" вместо среднего/продвинутого; geo-schema-drift на 6 карточках</td>
+                <td>Исправить educationalLevel, синхронизировать description с текстом страницы</td>
+              </tr>
+              <tr>
+                <td><strong>Индикаторы</strong></td>
+                <td>JSON-LD Organization + Product</td>
+                <td>4 дубля Money Hunter и 2 дубля Smart Trade Assistant без ProductGroup; отсутствует тип SoftwareApplication</td>
+                <td>Добавить SoftwareApplication (MT4/MT5/TradingView) и ProductGroup (или объединить URL)</td>
+              </tr>
+              <tr>
+                <td><strong>Статьи /base/ и /magazine/</strong></td>
+                <td>JSON-LD Organization + Microdata Article, BreadcrumbList</td>
+                <td>Невалидный datePublished (05.11.2021MSK00:00:00), нет author, нет dateModified</td>
+                <td>JSON-LD Article с ISO 8601 datePublished/dateModified и связкой author → #person</td>
+              </tr>
+              <tr>
+                <td><strong>Раздел /o-nas/* и трейдеры</strong></td>
+                <td>0 JSON-LD (только Microdata Organization)</td>
+                <td>Полностью пропала JSON-LD Organization, нет ContactPage, нет Person и ProfilePage на 7 страницах трейдеров</td>
+                <td>Подключить 01-organization-website-schema.jsonld + 02-person-trader-schema.jsonld</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GEO & COMPETITORS -->
+    <section class="section" id="geo">
+      <div class="section-head">
+        <h2 class="section-title">GEO / ИИ-поиск, Agentic и Конкуренты</h2>
+        <p class="section-desc">Проверка доступности ИИ-краулеров, Search & Entity Grounding Check (6 реальных запросов от 29.12.2026) и сравнение с конкурентами.</p>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Тест видимости в ИИ-выдаче (WebSearch Proxy — перепроверка 28.01.2027)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Запрос</th><th>Тип</th><th>Упомянут</th><th>Цитируется</th><th>Источники в выдаче</th><th>Выявленные ошибки и пробелы</th></tr>
+            </thead>
+            <tbody id="geoTableBody"></tbody>
+          </table>
+        </div>
+        <p style="margin:12px 0 0;font-size:13px;color:var(--ink-muted);">
+          Позиция Google (AI Optimization Guide, ред. 2026-07-10): оптимизация под AI Overviews и AI Mode опирается на базовое SEO и E-E-A-T. Файл /llms.txt не является фактором ранжирования Google (но опционально добавлен в Fix Kit для сторонних систем и Lighthouse Agentic).
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Доступ ИИ-краулеров (поиск и обучение разделены строго)</h3>
+        <div class="finding-grid" style="margin-top:0;">
+          <div class="f-box">
+            <div class="f-box-lbl">Цитируемость в ИИ-поиске (Search)</div>
+            <p><strong>Googlebot</strong> (Google Search / AI Overviews / AI Mode), <strong>OAI-SearchBot</strong> (ChatGPT Search), <strong>Claude-SearchBot</strong> (поиск Claude), <strong>PerplexityBot</strong>, <strong>Applebot</strong> — все <span class="badge b-good">Разрешены</span> через User-agent: *.</p>
+          </div>
+          <div class="f-box">
+            <div class="f-box-lbl">Обучение моделей (Training — отдельные токены)</div>
+            <p><strong>GPTBot</strong>, <strong>ClaudeBot</strong>, <strong>Google-Extended</strong>, <strong>Applebot-Extended</strong>, <strong>CCBot</strong> — все <span class="badge b-good">Разрешены</span>. Их закрытие не влияет на поисковую цитируемость — выбор зависит только от политики правообладателя.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Сравнение с конкурентами (smart-money.trading, sf.education, skillbox.ru)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Измерение</th><th>tradingsworld.com</th><th>Конкуренты</th><th>Лидер</th></tr>
+            </thead>
+            <tbody id="compTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Внешние профили и согласованность бренда (Off-Site Entity)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Площадка</th><th>URL</th><th>Имя</th><th>Статус</th><th>Что исправить</th></tr>
+            </thead>
+            <tbody id="offsiteTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KEYWORDS -->
+    <section class="section" id="keywords">
+      <div class="section-head">
+        <h2 class="section-title">Семантические возможности (15 кластеров) и вопросы аудитории</h2>
+        <p class="section-desc">Приоритизация на базе структуры сайта и анализа выдачи WebSearch. Числовые частотности и точные позиции не выдумывались (нужно подключение GSC/Вордстат).</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="kwFilters">
+          <button class="pill-btn active" type="button" data-kw="all">Все (15)</button>
+          <button class="pill-btn" type="button" data-kw="Transactional">Транзакционные</button>
+          <button class="pill-btn" type="button" data-kw="Commercial">Коммерческие</button>
+          <button class="pill-btn" type="button" data-kw="Informational">Информационные</button>
+          <button class="pill-btn" type="button" data-kw="Navigational">Бренд / SERM</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Запрос</th><th>Кластер</th><th>Интент</th><th>Потенциал</th><th>Наблюдаемый статус</th><th>Рекомендуемое действие</th></tr>
+          </thead>
+          <tbody id="kwTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h3 class="panel-title">Ключевые вопросы пользователей (PAA / Question-mining)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Вопрос</th><th>Воронка</th><th>Есть ответ на сайте?</th><th>Рекомендуемый формат</th></tr>
+            </thead>
+            <tbody id="paaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FIX KIT WORKBENCH -->
+    <section class="section" id="fixkit">
+      <div class="section-head">
+        <h2 class="section-title">Готовые правки Fix Kit — копирование в 1 клик</h2>
+        <p class="section-desc">Все 6 файлов готовы к передаче разработчику. Выберите вкладку и нажмите «Скопировать» или «Скачать файл».</p>
+      </div>
+
+      <div class="panel">
+        <div class="tabs" id="fixTabs" role="tablist">
+          <button class="tab-btn active" type="button" data-fix="robots">robots.txt + llms.txt</button>
+          <button class="tab-btn" type="button" data-fix="org_schema">Organization + WebSite JSON-LD</button>
+          <button class="tab-btn" type="button" data-fix="person_schema">Person / ProfilePage JSON-LD</button>
+          <button class="tab-btn" type="button" data-fix="titles_csv">Title / Description (CSV)</button>
+          <button class="tab-btn" type="button" data-fix="nginx_bitrix">Nginx + Bitrix CWV конфиги</button>
+          <button class="tab-btn" type="button" data-fix="copy_offsite">NAP, 404 и GEO-правки</button>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span id="fixFileName" class="mono">03-robots-and-llms.txt</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn" id="downloadFixBtn" type="button" style="min-height:34px;font-size:13px;">Скачать файл</button>
+              <button class="btn btn-primary" id="copyFixBtn" type="button" style="min-height:34px;font-size:13px;">Скопировать код</button>
+            </div>
+          </div>
+          <pre class="code-pre" id="fixCodePre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. OWNER DECISIONS -->
+    <section class="section" id="confirm">
+      <div class="section-head">
+        <h2 class="section-title">Решения владельца перед внедрением (TO CONFIRM)</h2>
+        <p class="section-desc">Выберите нужные варианты — кнопка ниже соберёт готовое сообщение с вашими решениями, которое можно сразу отправить разработчику или вставить в чат.</p>
+      </div>
+
+      <div class="decision-grid" id="decisionGrid">
+        <div class="decision-card" data-q="1. Актуальный офис ООО «МИР»">
+          <div class="decision-q">1. Какой адрес офиса ООО «МИР» актуален?</div>
+          <label class="radio-opt"><input type="radio" name="q1" value="ул. Торжковская, д. 5, литера А, офис 5-Н" checked> ул. Торжковская, д. 5, лит. А, офис 5-Н (как в JSON-LD)</label>
+          <label class="radio-opt"><input type="radio" name="q1" value="ул. Торжковская, д. 5, литера А, офис 30/3, пом. 9-Н"> ул. Торжковская, д. 5, лит. А, офис 30/3, пом. 9-Н (как в Контактах)</label>
+        </div>
+
+        <div class="decision-card" data-q="2. Основной телефон поддержки">
+          <div class="decision-q">2. Какой телефон основной на всех шаблонах?</div>
+          <label class="radio-opt"><input type="radio" name="q2" value="+7 (812) 214-14-41" checked> +7 (812) 214-14-41 (основной шаблон и JSON-LD)</label>
+          <label class="radio-opt"><input type="radio" name="q2" value="+7 (499) 999-12-24"> +7 (499) 999-12-24 (как в футере /o-nas/)</label>
+          <label class="radio-opt"><input type="radio" name="q2" value="Оба номера действующие (указать оба в contactPoint)"> Оба номера действующие (указать оба)</label>
+        </div>
+
+        <div class="decision-card" data-q="3. Основная группа ВКонтакте">
+          <div class="decision-q">3. Какая группа ВКонтакте основная?</div>
+          <label class="radio-opt"><input type="radio" name="q3" value="https://vk.com/tradings_world" checked> vk.com/tradings_world (как в главном шаблоне и sameAs)</label>
+          <label class="radio-opt"><input type="radio" name="q3" value="https://vk.com/trading_learning"> vk.com/trading_learning (как в футере /o-nas/)</label>
+        </div>
+
+        <div class="decision-card" data-q="4. Разделы /webinars/active/ и /magazine/video/*">
+          <div class="decision-q">4. Индексация /webinars/active/ и /magazine/video/*</div>
+          <label class="radio-opt"><input type="radio" name="q4" value="Открыть для индексации, снять noindex и дополнить текстом" checked> Снять noindex и дополнить текстовым контентом</label>
+          <label class="radio-opt"><input type="radio" name="q4" value="Оставить закрытыми (noindex), убрать из сквозных меню"> Оставить закрытыми, убрать из сквозных меню</label>
+        </div>
+
+        <div class="decision-card" data-q="5. Дубли индикаторов Money Hunter и Smart Trade Assistant">
+          <div class="decision-q">5. Как объединяем 4 дубля Money Hunter и 2 дубля Assistant?</div>
+          <label class="radio-opt"><input type="radio" name="q5" value="Объединить в 1 карточку с выбором тарифа + 301-редиректы (рекомендуется)" checked> Объединить в 1 карточку с выбором тарифа + 301 (рекомендуется)</label>
+          <label class="radio-opt"><input type="radio" name="q5" value="Оставить отдельные URL, уникализировать тексты + ProductGroup"> Оставить отдельные URL, переписать тексты + ProductGroup</label>
+        </div>
+
+        <div class="decision-card" data-q="6. Сателлитные домены (m-hunter.ru, moneyhuntersmc.ru)">
+          <div class="decision-q">6. Политика по сателлитам m-hunter.ru / moneyhuntersmc.ru</div>
+          <label class="radio-opt"><input type="radio" name="q6" value="Оставить под платный трафик, закрыв от дублирования органики" checked> Только платный трафик, закрыть от конкуренции с основным сайтом</label>
+          <label class="radio-opt"><input type="radio" name="q6" value="Связать с брендом Мир Трейдинга (ссылки/редиректы на tradingsworld.com)"> Консолидировать на tradingsworld.com</label>
+        </div>
+
+        <div class="decision-card" data-q="7. Проверка PHP и поддоменов HSTS">
+          <div class="decision-q">7. Серверные проверки (PHP CVE и поддомены HSTS)</div>
+          <label class="radio-opt"><input type="radio" name="q7" value="Передать админу: проверить php -v (CVE-2026-109618/109619) и HTTPS на поддоменах" checked> Передать админу проверку php -v и HTTPS всех поддоменов</label>
+          <label class="radio-opt"><input type="radio" name="q7" value="Уже проверено и пропатчено"> Уже проверено и пропатчено</label>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <button class="btn btn-primary" id="copyDecisionsBtn" type="button">Скопировать мои решения для разработчика</button>
+        <span style="font-size:13px;color:var(--ink-muted);">Сформирует чистый текст без разметки — можно сразу вставить в Telegram.</span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"claude_cats": [{"name": "Technical SEO", "score": 68, "weight": 22, "what_works": ["Валидный TLS 1.3 и wildcard-сертификат *.tradingsworld.com (GlobalSign, действует до 2027-04-05, 96 дней).", "Чистые одношаговые 301-редиректы HTTP -> HTTPS и www -> non-www.", "Корректный статус HTTP 404 для несуществующих URL (нет soft-404).", "Полноценный SSR HTML (2206 слов в сыром HTML против 2278 в отрендеренном DOM — нулевой JS-разрыв).", "Валидный sitemapindex (1462 уникальных URL в 7 картах), 25 из 25 выборочно проверенных URL отдают HTTP 200."], "findings": [{"title": "robots.txt блокирует WebP/SVG-изображения, favicon и WOFF2-шрифты в /local/", "severity": "Critical", "description": "Директива Disallow: /local/ блокирует ресурсы, не попавшие в короткий список Allow (.js/.css/.jpg/.png/.gif). В результате на 50/50 страниц заблокированы 6 изображений (включая /local/ny/img/logo-ny.webp и SVG-иконки), оба favicon (/local/templates/main/images/favicon.ico и favicon.svg) и 4 preloaded-шрифта Montserrat (.woff2).", "recommendation": "Добавить Allow для *.webp, *.avif, *.svg, *.ico, *.woff, *.woff2 в /local/ и /bitrix/, а также Allow: *PAGEN_2=*.", "effort": "Low", "surface": "Hosting/DNS", "verify_check": "Повторный запуск seomator audit должен дать 0 ошибок crawl-blocked-images и 0 заблокированных шрифтов/favicon."}, {"title": "3 битые внутренние ссылки (HTTP 404) на странице /katalog/trading-sovetniki/", "severity": "Critical", "description": "На странице /katalog/trading-sovetniki/ ведут 3 ссылки на устаревший раздел /katalog/sovetniki/ (profitbot-layt, profitbot-master-, profitbot-ekspert), все 3 возвращают HTTP 404 без редиректа.", "recommendation": "Исправить ссылки на /katalog/trading-sovetniki/... и настроить 301-редирект ^/katalog/sovetniki/(.*)$ в Nginx.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "curl -I на все 3 старых URL возвращает HTTP 301 -> 200, SEOmator links-broken-internal = 0."}, {"title": "Закрытие noindex/nofollow разделов /webinars/active/ и /magazine/video/* при наличии сквозных ссылок", "severity": "High", "description": "16 страниц /magazine/video/* и страница /webinars/active/ (в главном меню и футере) содержат <meta name='robots' content='noindex, nofollow'>, при этом выводят JSON-LD Organization (конфликт crawl-schema-noindex-conflict).", "recommendation": "Подтвердить с владельцем стратегию индексации: либо открыть полезные страницы для индексации и дополнить контентом, либо убрать их из сквозных навигационных ссылок и не выводить конфликтную микроразметку.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "Отсутствие предупреждений core-robots-meta и crawl-schema-noindex-conflict в SEOmator."}, {"title": "Дрейф каноникалов по слешу (trailing-slash) и дубль URL /books/ в картах сайта", "severity": "Medium", "description": "Внутренние ссылки и каноникалы местами расходятся по наличию конечного слеша (crawl-canonical-form-drift на 50/50 страниц); URL https://tradingsworld.com/books/ продублирован в sitemap-books.xml и sitemap-files.xml; robots.txt дублирует Sitemap-директивы уже включённые в sitemap.xml.", "recommendation": "Удалить /books/ из sitemap-files.xml, оставить в robots.txt один Sitemap: https://tradingsworld.com/sitemap.xml и унифицировать внутренние ссылки со слешем на конце.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "sitemap_discovery.py --expand показывает duplicates_across_files: 0."}, {"title": "Пробелы заголовков безопасности, cookies без Secure/SameSite и необработанные JS-ошибки", "severity": "Medium", "description": "Cookies PHPSESSID (50/50) и BITRIX_ST_SALE_UID (21/50) выставляются без Secure и SameSite; отсутствуют CSP, Permissions-Policy, COOP; HSTS без includeSubDomains; на главной 2 uncaught JS-ошибки (Cannot read properties of null (reading 'style')); 11 внешних ссылок target='_blank' без rel='noopener noreferrer'; PHP-версия скрыта (требует сверки с CVE-2026-109618/109619).", "recommendation": "Включить Secure и SameSite=Lax в php.ini и bitrix/.settings.php, добавить заголовки Nginx (CSP Report-Only, COOP, Permissions-Policy), устранить null-ошибку в JS и проверить php -v.", "effort": "Medium", "surface": "Hosting/DNS", "verify_check": "transport_check.py возвращает 0 findings по cookies и заголовкам; js-console-errors = 0."}, {"title": "Nginx блокирует HeadlessChrome (403 Forbidden) и отсутствует IndexNow", "severity": "Low", "description": "Запросы Playwright с дефолтным HeadlessChrome UA получают 403 Forbidden от nginx; протокол IndexNow (Яндекс/Bing) не внедрён.", "recommendation": "Проверить правила WAF/nginx (убедиться, что не режутся легитимные headless-инструменты и зарубежные IP Googlebot) и подключить IndexNow для ускорения индексации новых статей и терминов.", "effort": "Low", "surface": "Hosting/DNS", "verify_check": "Проверка логов nginx на отсутствие 403/429 для Googlebot/YandexBot; тест отправки URL в IndexNow."}]}, {"name": "Content Quality", "score": 64, "weight": 23, "what_works": ["Развёрнутые уникальные тексты без шаблонной генерации (metadata_template.py: 0/13 шаблонных страниц; главная 1692-2206 слов, База знаний 1213 слов, Журнал 1168 слов, Словарь 768 слов).", "Наличие профилей 7 практикующих трейдеров (/o-nas/trader-*) и реальной ссылки на верифицированный Myfxbook у Сергея Чистого.", "Наличие юридических реквизитов ООО «МИР» и дисклеймера о неброкерском характере услуг."], "findings": [{"title": "Каннибализация и 95-96% дублирование карточек индикаторов по тарифам", "severity": "Critical", "description": "4 URL индикатора Money Hunter SMC 1.0 (1 мес, 6 мес, 12 мес, бессрочно) совпадают на 95-96%; 2 URL Smart Trade Assistant (1 мес и безлимит) совпадают на 95%.", "recommendation": "Объединить периоды подписки в одну каноническую карточку товара с выбором тарифа на странице (301 со старых URL) либо уникализировать описание и внедрить ProductGroup.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "SEOmator content-duplicate-near = 0 на страницах /katalog/torgovye-indikatory/."}, {"title": "Внутренние противоречия NAP (адрес, телефон, группа VK) между шаблонами сайта", "severity": "High", "description": "Основной шаблон и JSON-LD указывают офис 5-Н, телефон +7 (812) 214-14-41 и VK vk.com/tradings_world; раздел /o-nas/ (Sites24) указывает телефон +7 (499) 999-12-24, VK vk.com/trading_learning, а страница /o-nas/contacts/ — офис 30/3 пом. 9-Н и помещ./офис 30 при офис 5-Н в футере той же страницы.", "recommendation": "Утвердить единые NAP-данные и синхронизировать их в основном шаблоне, шаблоне Sites24 /o-nas/* и JSON-LD Organization.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "Сверка текста, футера и JSON-LD на /, /o-nas/, /o-nas/contacts/ — 100% совпадение."}, {"title": "Отсутствие авторства (bylines) и дат обновления на 570 YMYL-статьях", "severity": "High", "description": "Финансовый трейдинг — строгая YMYL-тематика. На проверенных статьях /base/ (177 URL) и /magazine/news/ (393 URL) отсутствуют видимые авторы-эксперты, ссылки на профили /o-nas/trader-*, дата обновления (dateModified) и редакционная политика.", "recommendation": "Вывести блок «Автор / Проверил эксперт» со ссылкой на страницу трейдера, видимые даты публикации/обновления и создать HTML-страницу редакционной политики.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "SEOmator eeat-author-byline и eeat-content-dates проходят на статьях /base/ и /magazine/news/."}, {"title": "Тонкий контент на служебных и видео-страницах и правовые документы только в PDF", "severity": "Medium", "description": "Контакты (74 слова), активные вебинары (89 слов), 7 страниц видео/weekly-plan (~234 слова); политика конфиденциальности, оферта и уведомление о рисках размещены только в PDF (/files/*.pdf), из-за чего автопроверки и часть пользователей не видят HTML-страниц доверия.", "recommendation": "Продублировать ключевые правовые документы в виде HTML-страниц со ссылками из футера; добавить текстовые конспекты и таймкоды на страницы видео и разборов.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "Наличие HTML-страниц /privacy/, /terms/, /risk-disclosure/ и рост объёма страниц вебинаров/видео >350 слов."}]}, {"name": "On-Page SEO", "score": 66, "weight": 20, "what_works": ["Самоссылающиеся rel=canonical на всех проверенных шаблонах.", "Корректные lang='ru', UTF-8, отсутствие шаблонного спама в мета-описаниях.", "Логичная структура H1-H3 в статьях /base/, /magazine/news/ и /base/vocabulary/."], "findings": [{"title": "Полное дублирование Title и Description на коммерческой карточке «Индикатор Снайпер для TradingView» и ещё 9 URL", "severity": "Critical", "description": "Карточка /katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/ копирует Title и Description раздела /katalog/. Дубли Title найдены на 4/50 страницах, дубли Description — на 10/50; на onlayn-torgovlya-20 Title=Description=19 символов и дубль H1 с категорией; в Money Hunter опечатка «Подерживается».", "recommendation": "Внедрить уникальные Title (50-60 симв.) и Description (120-155 симв.) по таблице fixes/04-titles-and-descriptions.csv.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "SEOmator core-title-unique и content-duplicate-description = 0."}, {"title": "Отсутствие <main>, 7 HTML-ошибок, пустые H2, пустые href='' и дубли OG-тегов в /o-nas/", "severity": "High", "description": "50/50 страниц основного шаблона не имеют <main>; на 17/50 страниц каталога есть пустой <h2>; на главной 3 пустых href='' в слайдере команды (Илья Медведев, Михаил Морозов, Артем Венгловский) при наличии живых страниц трейдеров; на /o-nas/* двойной H1 «Добро пожаловать», сломанные H2 «На образовательной» x3, дубли og:title/og:description/og:url x2 и двойное экранирование &amp;quot;.", "recommendation": "Обернуть основной контент в <main>, убрать пустые <h2> и дублирующий DOM в Sites24, заполнить href на профили трейдеров, устранить дубль OG-тегов и duplicate ID #clip0_649_1527.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "SEOmator a11y-main-landmark, a11y-empty-heading, content-broken-html и links-invalid = 0."}, {"title": "Обрезка мета-описаний и длинных заголовков, избыточность ссылок (>180) и длинные URL", "severity": "Medium", "description": "23/50 страниц превышают ~920px по ширине Description (главная 173 симв. / 1210px), 21/50 — длиннее 60 симв. по Title; 50/50 страниц содержат 180-204 ссылки (при рекомендации <=100); 27/50 URL длиннее 75 симв. (6 URL >100 симв., есть висячий дефис в конце слага profitbot-master-/).", "recommendation": "Сократить мета-теги по приоритетным страницам, оптимизировать мегаменю/футер по числу ссылок, для новых страниц внедрить правило ЧПУ до 75 символов без висячих дефисов.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "Снижение content-description-pixel-width и core-title-length до <5% страниц."}]}, {"name": "Schema / Structured Data", "score": 60, "weight": 10, "what_works": ["Валидный JSON-LD Organization на основном шаблоне с ИНН, ОГРН, КПП, контактами и sameAs.", "Валидный JSON-LD ['Product', 'Course'] на карточках курсов (price, priceCurrency, availability, hasCourseInstance) и Product на индикаторах.", "Присутствует Microdata BreadcrumbList, Book и DefinedTerm на контентных разделах."], "findings": [{"title": "Невалидный формат дат datePublished (не ISO 8601) в микроразметке статей и главной", "severity": "High", "description": "На статьях /magazine/news/ выводится content='05.11.2021MSK00:00:00', на главной — '29.12.2026'. Оба формата нарушают стандарт ISO 8601 (YYYY-MM-DDThh:mm:ss+03:00), требуемый Schema.org и Google.", "recommendation": "Перевести вывод дат в шаблонах Битрикс в строгий формат ISO 8601 (c / Y-m-d\\TH:i:sP) и перенести Article в JSON-LD с datePublished, dateModified и author.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "Валидация статьи в Google Rich Results Test без ошибок по datePublished."}, {"title": "Конфликт Microdata и JSON-LD, сломанный WebSite SearchAction и отсутствие JSON-LD в /o-nas/", "severity": "High", "description": "Organization дублируется одновременно в Microdata и JSON-LD без связки; в Microdata WebSite указан URL с двойным слешем https://tradingsworld.com// и относительный SearchAction /search/?q={query}; на всех страницах /o-nas/* полностью отсутствует JSON-LD (включая Person/ProfilePage на страницах трейдеров); на Smart Money Pro указан educationalLevel='Начинающий' вместо среднего уровня.", "recommendation": "Внедрить fixes/01-organization-website-schema.jsonld на всех шаблонах (включая Sites24 /o-nas/*), убрать дублирующую Microdata Organization/WebSite и добавить fixes/02-person-trader-schema.jsonld на страницы трейдеров.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "parse_html.py на /, /o-nas/, /o-nas/trader-chisty/ возвращает чистый JSON-LD @graph без дублей Microdata."}]}, {"name": "Performance (CWV)", "score": 40, "weight": 10, "what_works": ["Быстрый прямой ответ сервера на тёплом кеше (curl TTFB 195-336ms).", "Включено gzip-сжатие текстовых ответов."], "findings": [{"title": "Провал мобильных Core Web Vitals: LCP 10.91s, FCP 5.69s, TTFB 3845ms, CLS 0.165", "severity": "Critical", "description": "По замеру SEOmator --cwv --mobile главная страница проваливает все измеряемые метрики (LCP в 4.4 раза хуже порога 2.5s, FCP в 3.2 раза хуже 1.8s, CLS 0.165 > 0.1). Главные причины: 1184 KiB неиспользуемого JS, 381 KiB неиспользуемого CSS, 21-29 CSS и 21-31 JS файлов на страницу, HTML 215 КБ (text/HTML 7.9%), 1514 DOM-узлов и отсутствие Composite/page cache (Cache-Control: private, max-age=0).", "recommendation": "Включить объединение/минификацию CSS и JS в Битрикс, активировать Композитный сайт/микрокеш Nginx без старта PHPSESSID для гостей, внедрить Brotli и HTTP/2-3, вынести критический CSS.", "effort": "High", "surface": "Codebase/CMS", "verify_check": "Повторный seomator audit --cwv --mobile: LCP <= 2.5s, FCP <= 1.8s, CLS <= 0.1."}, {"title": "Тяжёлые сторонние/сезонные модули: PNG-попап 1.81 МБ, дубль jQuery 1.10.0 и мобильные оверлеи", "severity": "Critical", "description": "На 13/13 шаблонов грузятся skyweb24.popuppro (PNG 1810 КБ + 186 КБ CSS/JS в head; вызывает mobile-interstitials на 16/50 страниц) и burbon.snow (грузит устаревший jquery-1.10.0.min.js — дубль jQuery на 33/50 страниц + 25 DOM-узлов снежинок). На 17/50 страниц каталога стоит loading='lazy' на выше-сгиба картинках; на 23/50 страниц — горизонтальный скролл на мобильных.", "recommendation": "Отключить burbon.snow, сжать баннер попапа до <80 КБ WebP с отложенной загрузкой и отключить на мобильных, снять lazy с LCP-изображений и добавить max-width: 100% на изображения/iframe.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "SEOmator perf-duplicate-js = 0, perf-lazy-above-fold = 0, mobile-horizontal-scroll = 0, mobile-interstitials = 0."}]}, {"name": "AI Search Readiness", "score": 58, "weight": 10, "what_works": ["Полноценный SSR HTML (2220 слов без JS) — доступен всем не-JS ИИ-краулерам.", "Все поисковые и обучающие ИИ-боты (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) открыты через User-agent: *.", "Бренд цитируется в WebSearch Proxy по брендовым запросам и по коммерческому запросу «обучение smart money трейдинг курсы»."], "findings": [{"title": "Нулевая видимость по ключевому продуктовому запросу «индикатор снайпер для tradingview» и информационным SMC-запросам", "severity": "High", "description": "В Search & Entity Grounding Check (6 запросов) сайт не появился в 3 из 6 запросов. По запросу «индикатор снайпер для tradingview» ИИ-выдача утверждает, что официального индикатора для TradingView не существует (прямое следствие дублирующихся Title/Description карточки). На брендовых запросах с отзывами доминируют негативные площадки (Otzovik, Vklader, Coinspot).", "recommendation": "Исправить мета-теги и добавить блок прямого ответа (60-140 слов) на карточке «Снайпер для TradingView», усилить цитируемость SMC-хаба (/base/) фактами и авторством, консолидировать внешние профили и работу с репутацией.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "Повторный прогон 6 запросов через 30 дней (2027-01-28): появление tradingsworld.com по «индикатор снайпер для tradingview»."}, {"title": "Средняя агентная доступность (Agent-UX 68/100) и отсутствие <main> / llms.txt", "severity": "Medium", "description": "agent_ux_check.py: 68/100 (10 безымянных интерактивных узлов, 3 инпута без label); 50/50 страниц основного шаблона без <main> (geo-content-structure Critical на 7/50, Warning на 42/50); /llms.txt отдаёт 404 (Google Search его игнорирует, но он полезен для части сторонних агентов и Lighthouse Agentic).", "recommendation": "Добавить <main>, aria-label на кнопки/ссылки-иконки, <label> на поля форм и опционально опубликовать /llms.txt из fixes/03-robots-and-llms.txt.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "agent_ux_check.py >= 90/100, geo-content-structure pass."}]}, {"name": "Images", "score": 55, "weight": 5, "what_works": ["Контентные изображения на главной (31/31) и в статьях /base/, /magazine/, /books/, /vocabulary/ имеют осмысленные русскоязычные alt-атрибуты.", "На главной используются 13 элементов <picture> с современными источниками."], "findings": [{"title": "48 из 71 изображения на главной без width/height, 22/50 страниц с пустым alt и 5 категорий с 313x313 og:image", "severity": "High", "description": "На 50/50 страниц у значительной доли изображений отсутствуют width/height (48/71 на главной — прямая причина CLS 0.165); на 22/50 страниц отсутствуют alt у картинок контента/карточек (например icon-g-03.svg); на главной 7 control-изображений без alt и 25 декоративных снежинок без alt=''; 5 категорий каталога используют og:image 313x313 (ниже минимума 600x315); 93.2% картинок без srcset/sizes и лишь 31.8% в WebP/AVIF.", "recommendation": "Проставить width/height и loading='lazy' (только below-fold) в шаблонах Битрикс, добавить alt на иконки/карточки, обновить og:image 5 категорий до 1200x630 и перевести PNG/JPG в WebP с srcset.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "SEOmator images-alt-present = 0, social-og-image-reachable = 0, images-dimensions < 5%."}]}], "seomator_cats": [["Performance", 52, 70, 50, 396, "LCP 10.91s, FCP 5.69s, TTFB 3845ms, CLS 0.165, 11+ CSS, 1.56 МБ неиспользуемого JS/CSS"], ["Accessibility", 76, 70, 249, 282, "Нет <main> (50/50), нет aria-label (50/50), инпуты без label (47/50), пустые H2 (17/50), iframe без title (17/50)"], ["Images", 84, 74, 22, 251, "22/50 страниц без alt у картинок, 48/71 на главной без width/height, 31.8% WebP, 93% без srcset"], ["E-E-A-T", 73, 74, 0, 341, "Нет авторства (48/50), нет дат обновления (28/50), правовые документы только в PDF, нет редакционной политики"], ["AI / GEO Readiness", 81, 76, 7, 309, "Нет <main>, geo-schema-drift (6/50), нет llms.txt (опционально), невидимость по 3/6 запросам"], ["Mobile", 81, 80, 40, 30, "Горизонтальный скролл (23/50), мобильный exit-intent попап (16/50); mobile-parity 5/5 пройдено"], ["Content", 81, 84, 122, 139, "95–96% дубли индикаторов (6/50), обрезка Description (23/50), HTML-ошибки (50/50), text/HTML 7.9% (43/50)"], ["JavaScript Rendering", 91, 85, 0, 50, "На главной 2 uncaught JS-ошибки (null.style), SSR чистый (2206 raw / 2278 rendered слов)"], ["Security", 89, 89, 0, 337, "Cookies PHPSESSID и BITRIX_ST_SALE_UID без Secure/SameSite, нет CSP/COOP/Permissions-Policy, 11 _blank без noopener"], ["Social", 89, 89, 5, 100, "5 категорий каталога с og:image 313×313 (минимум 600×315), дубли OG на 10 стр. и в /o-nas/"], ["Crawlability", 94, 92, 66, 200, "robots.txt блокирует 6 картинок (50/50), конфликт schema+noindex на 16 стр. видео, дрейф слешей каноникалов"], ["Redirects", 92, 94, 0, 50, "1-шаговые 301 HTTP→HTTPS и www→non-www; предупреждения по паттернам JS-редиректа и цепочкам Метрики"], ["Links", 87, 95, 1, 178, "3 битые внутренние ссылки 404 на /katalog/trading-sovetniki/, >180 ссылок на 50/50 стр., 3 пустых href на главной"], ["Structured Data", 98, 95, 0, 93, "JSON-LD Organization и Product/Course валидны, но нет WebSite JSON-LD и невалидные даты datePublished"], ["Technical SEO", 97, 97, 0, 56, "Чистый 404 и sitemapindex; GET-формы на 50/50 стр. и 6 URL длиннее 100 символов"], ["URL Structure", 100, 98, 0, 27, "27 URL длиннее 75 символов, висячие дефисы в части слагов (profitbot-master-/)"], ["Core SEO", 100, 99, 0, 71, "Дубли Title (4/50), длинные Title (21/50), noindex/nofollow (16/50 видео + вебинары)"], ["Internationalization", 100, 100, 0, 0, "Корректный lang='ru' на всех 50 страницах"], ["HTML Validation", 100, 100, 0, 0, "Валидные doctype, charset и структура head"], ["Legal Compliance", 100, 100, 0, 0, "Присутствует баннер согласия cookie (r52.acceptcookies)"]], "findings": [{"id": "F01", "sev": "critical", "cat": "Скорость и CWV", "scope": "Главная (mobile CWV) + 50/50 стр.", "title": "Провал мобильных Core Web Vitals: LCP 10.91s, FCP 5.69s, TTFB 3845ms, CLS 0.165", "plain": "На мобильном телефоне основной экран открывается почти 11 секунд (норма — до 2.5 сек), а элементы прыгают во время загрузки. Пользователи уходят до того, как увидят оффер, а Google понижает страницу при равной релевантности.", "facts": "LCP 10.91s, FCP 5.69s, TTFB 3845ms (прямой curl 195–336ms), CLS 0.165; 1 184 KiB неиспользуемого JS, 381 KiB неиспользуемого CSS, 21–29 CSS и 21–31 JS файлов, HTML 215 КБ (1 514 DOM-узлов), Cache-Control: private, max-age=0.", "fix": "Включить объединение и минификацию CSS/JS в Главном модуле Битрикс, активировать Композитный сайт или Nginx micro-caching без старта PHPSESSID для гостей, включить Brotli и HTTP/2, снять lazy с 1-го экрана (17 стр.) и проставить width/height на 48/71 картинках.", "verify": "Повторный замер seomator audit --cwv --mobile: LCP ≤ 2.5s, FCP ≤ 1.8s, CLS ≤ 0.1."}, {"id": "F02", "sev": "critical", "cat": "Техническое SEO", "scope": "50/50 страниц", "title": "robots.txt блокирует WebP/SVG-изображения, оба favicon и 4 шрифта Montserrat (.woff2)", "plain": "Файл robots.txt закрывает папку /local/ целиком, но в исключениях Allow указаны только старые форматы (.jpg, .png, .gif). В итоге поисковые роботы не могут скачать современный логотип WebP, иконки SVG, SVG-фавикон и шрифты сайта.", "facts": "Заблокированы: /local/ny/img/logo-ny.webp, /local/ny/img/garland-strip.webp, 4 SVG-иконки соцсетей, /local/templates/main/images/favicon.ico и favicon.svg, 4 preloaded шрифта montserrat-*.woff2.", "fix": "Заменить /robots.txt на готовую версию из вкладки Fix Kit (добавлены Allow для .webp, .avif, .svg, .ico, .woff, .woff2 и PAGEN_2=).", "verify": "SEOmator crawl-blocked-images = 0; проверка favicon.svg и .woff2 в анализаторе robots.txt Яндекс.Вебмастера."}, {"id": "F03", "sev": "critical", "cat": "Ссылки и Архитектура", "scope": "/katalog/trading-sovetniki/", "title": "3 реальные битые внутренние ссылки (HTTP 404) на карточки ProfitBot", "plain": "На странице каталога торговых советников три ссылки на комплексы ProfitBot ведут на старый адрес раздела, который отдаёт ошибку 404. Посетители и роботы попадают в тупик.", "facts": "Все 3 возвращают HTTP 404: /katalog/sovetniki/individualnyy-obuchayushchiy-kompleks-po-avtomaticheskoy-torgovle-profitbot-ekspert/, ...-profitbot-layt/, ...-profitbot-master-/ (актуальный путь: /katalog/trading-sovetniki/...).", "fix": "Обновить 3 ссылки в тексте страницы и добавить правило 301-редиректа ^/katalog/sovetniki/(.*)$ в Nginx (готовый код в Fix Kit).", "verify": "curl -I по трём старым URL возвращает HTTP 301 → 200; SEOmator links-broken-internal = 0."}, {"id": "F04", "sev": "critical", "cat": "On-Page и Мета-теги", "scope": "10+ карточек каталога", "title": "Карточка «Индикатор Снайпер для TradingView» копирует Title/Description раздела /katalog/", "plain": "У коммерческой страницы индикатора «Снайпер» прописаны чужие мета-теги от общего каталога. Из-за этого поиск и ИИ-ответы вообще не видят этот продукт — по прямому запросу ИИ пишет, что официального индикатора для TradingView не существует.", "facts": "URL /katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/ имеет Title «Курсы по трейдингу онлайн: Smart Money, индикаторы, советники» (1-в-1 копия /katalog/). Также дубли Title на 4/50 стр., дубли Desc на 10/50, на onlayn-torgovlya-20 Title=Desc=19 символов и дубль H1, в Money Hunter опечатка «Подерживается».", "fix": "Внедрить уникальные Title и Description для 10 приоритетных URL из готовой таблицы CSV в Fix Kit и добавить блок прямого ответа (60–140 слов) на карточке «Снайпер».", "verify": "SEOmator core-title-unique = 0, content-duplicate-description = 0; появление карточки в выдаче и ИИ-ответах через 2–4 недели."}, {"id": "F05", "sev": "critical", "cat": "Контент и Дубли", "scope": "6 карточек индикаторов", "title": "95–96% дублирование и каннибализация карточек индикаторов по сроку подписки", "plain": "Один и тот же индикатор выложен на 4 почти идентичные страницы (на 1, 6, 12 месяцев и бессрочно). Поисковики не понимают, какую страницу показывать выше, и размывают вес между копиями.", "facts": "Сходство 95–96%: Money Hunter SMC 1.0 (na-1-mesyats, na-6-mesyatsev, na-12-mesyatsev, bessrochno) и Smart Trade Assistant (na-1-mesyats, bezlimit).", "fix": "Объединить тарифы в одну каноническую страницу товара с переключателем срока (301 со старых URL) либо уникализировать тексты на 60%+ и добавить схему ProductGroup.", "verify": "SEOmator content-duplicate-near = 0 и social-duplicate-og = 0."}, {"id": "F06", "sev": "critical", "cat": "Скорость и CWV", "scope": "13/13 шаблонов (33/50 и 16/50 стр.)", "title": "Тяжёлые модули: PNG-попап 1.81 МБ, дубль jQuery 1.10.0 (2013) и мобильные оверлеи", "plain": "На каждой странице сайта грузится несжатый PNG-баннер весом почти 2 мегабайта и модуль падающего снега с устаревшей версией jQuery 2013 года, а на мобильных всплывающий exit-intent попап перекрывает контент.", "facts": "skyweb24.popuppro грузит 1 810 КБ PNG + 186 КБ CSS/JS в head и триггерит mobile-interstitials на 16/50 стр.; burbon.snow грузит jquery-1.10.0.min.js (дубль jQuery на 33/50 стр.) и 25 снежинок без alt/размеров.", "fix": "Отключить burbon.snow, пережать баннер попапа до <80 КБ WebP с отложенной загрузкой и отключить полноэкранный exit-intent на мобильных.", "verify": "SEOmator perf-duplicate-js = 0, mobile-interstitials = 0, уменьшение веса страницы на ~1.9 МБ."}, {"id": "F07", "sev": "high", "cat": "Контент и E-E-A-T", "scope": "Основной шаблон vs /o-nas/", "title": "Внутренние противоречия NAP: разные офис, телефон и группа VK на самом сайте", "plain": "В разных разделах одного сайта указаны разные контакты компании. Для финансовой YMYL-площадки это прямой удар по доверию пользователей и поисковых систем.", "facts": "Офис: «офис 5-Н» (JSON-LD и футер) vs «офис 30/3, пом. 9-Н» и «помещ./офис 30» (текст /o-nas/contacts/). Телефон: +7 (812) 214-14-41 vs +7 (499) 999-12-24 (футер /o-nas/*). VK: vk.com/tradings_world vs vk.com/trading_learning (футер /o-nas/*).", "fix": "Утвердить единые контакты (раздел «Решения владельца» ниже) и синхронизировать их в основном шаблоне, Bitrix Sites24 (/o-nas/*) и JSON-LD.", "verify": "100% совпадение адреса, телефона и VK на /, /o-nas/, /o-nas/contacts/ и в JSON-LD."}, {"id": "F08", "sev": "high", "cat": "Контент и E-E-A-T", "scope": "570 статей (/base/ и /magazine/news/)", "title": "Нет авторства экспертов и дат обновления на 570 YMYL-статьях по трейдингу", "plain": "У сайта уже есть 7 реальных трейдеров с профилями и даже верифицированный Myfxbook, но статьи выглядят анонимными — ни один материал в базе знаний и журнале не подписан экспертом.", "facts": "177 статей /base/ и 393 статьи /magazine/news/ без itemprop='author' и без dateModified; в /base/ нет даже datePublished; нет HTML-страницы редакционной политики, а оферта и политика ПДн лежат только в PDF.", "fix": "Добавить на шаблонах статей блок «Автор / Проверил эксперт» со ссылкой на /o-nas/trader-*, видимые даты и JSON-LD Article с привязкой к #person; продублировать правовые PDF в HTML.", "verify": "SEOmator eeat-author-byline и eeat-content-dates проходят; профили трейдеров связаны с публикациями."}, {"id": "F09", "sev": "high", "cat": "Микроразметка Schema", "scope": "Журнал, Главная, /o-nas/*, Курсы", "title": "Сломанный datePublished (не ISO 8601), 0 JSON-LD в /o-nas/ и конфликт Microdata", "plain": "Поисковые роботы не могут корректно прочитать дату публикации статей из-за нестандартного формата, на страницах команды и о компании вообще пропала JSON-LD разметка, а на главной дублируются сущности.", "facts": "datePublished='05.11.2021MSK00:00:00' (журнал) и '29.12.2026' (главная); WebSite Microdata содержит двойной слеш https://tradingsworld.com// и относительный SearchAction /search/?q={query}; на /o-nas/* 0 JSON-LD (нет Organization и Person); на Smart Money Pro указан educationalLevel='Начинающий'.", "fix": "Внедрить 01-organization-website-schema.jsonld на всех шаблонах (включая Sites24), 02-person-trader-schema.jsonld на страницах трейдеров, перевести datePublished в ISO 8601 и удалить дублирующую Microdata Organization.", "verify": "Google Rich Results Test без ошибок на 4 типах страниц; parse_html.py видит единый JSON-LD @graph."}, {"id": "F10", "sev": "high", "cat": "Техническое SEO", "scope": "16 стр. /magazine/video/* + /webinars/active/", "title": "Разделы вебинаров и видео закрыты noindex/nofollow, но стоят в главном меню и футере", "plain": "Сайт тратит навигационный вес на ссылки в главное меню и футер, которые ведут на закрытые от индексации страницы с микроразметкой и коротким текстом.", "facts": "/webinars/active/ (89 слов) и 16 страниц /magazine/video/* (~234 слова) отдают <meta name='robots' content='noindex, nofollow'> и одновременно выводят JSON-LD Organization (конфликт crawl-schema-noindex-conflict).", "fix": "Принять решение (блок TO CONFIRM): либо снять noindex и дополнить страницы текстовыми описаниями + VideoObject, либо убрать закрытые разделы из сквозных меню.", "verify": "Отсутствие конфликтов crawl-schema-noindex-conflict и core-robots-meta в SEOmator."}, {"id": "F11", "sev": "high", "cat": "On-Page и Доступность", "scope": "50/50 страниц основного шаблона + /o-nas/*", "title": "Нет тега <main>, пустые H2, 3 пустых href='', дубли OG и двойной H1 в /o-nas/", "plain": "У основного шаблона отсутствует семантический контейнер главного контента, на главной 3 карточки трейдеров ведут в пустоту, а страницы Sites24 выводят двойные Open Graph теги и дважды повторяют H1 «Добро пожаловать».", "facts": "50/50 без <main>, 17/50 с пустым <h2>, 22/50 без alt у icon-g-03.svg, 5 категорий с og:image 313×313, 3 пустых href='' в слайдере (Илья Медведев, Михаил Морозов, Артем Венгловский), на /o-nas/* og:title/desc/url ×2 и двойное экранирование &amp;quot;.", "fix": "Добавить <main>, заполнить 3 href на реальные страницы трейдеров, убрать пустой <h2> и дубли OG/H1 в Sites24, обновить 5 og:image категорий до 1200×630, добавить aria-label, label и title на iframe Kinescope.", "verify": "SEOmator Accessibility ≥ 90, Agent-UX ≥ 90/100, social-og-image-reachable = 0, links-invalid = 0."}, {"id": "F12", "sev": "high", "cat": "Мобильная версия", "scope": "23/50 страниц", "title": "Горизонтальный скролл на мобильных и lazy-loading на первом экране (17/50 стр.)", "plain": "На 23 страницах элементы шире экрана телефона вылезают вбок (например, фото 450px в слайдере и фиксированные iframe), а на 17 страницах каталога главные картинки искусственно задержаны атрибутом lazy.", "facts": "mobile-horizontal-scroll на 23/50 стр. (на главной 15 элементов, в т.ч. img width='450'); perf-lazy-above-fold на 17/50 стр. каталога; при этом все 5 проверок mobile-parity (контент, title, canonical, schema, ссылки) пройдены.", "fix": "Добавить max-width: 100%; height: auto на изображения и адаптивные обёртки для iframe, убрать loading='lazy' с первого экрана и добавить fetchpriority='high'.", "verify": "SEOmator mobile-horizontal-scroll = 0, perf-lazy-above-fold = 0."}, {"id": "F13", "sev": "medium", "cat": "Безопасность", "scope": "50/50 страниц + сервер", "title": "Cookies без Secure/SameSite, нет CSP/COOP/Permissions-Policy и проверка PHP CVE", "plain": "Сессионные cookies передаются без защитных флагов HTTPS, отсутствуют современные защитные заголовки Nginx, на главной падают 2 JS-ошибки, а версию PHP нужно сверить с критическими уязвимостями 2026 года.", "facts": "PHPSESSID (50/50) и BITRIX_ST_SALE_UID (21/50) без Secure и SameSite; нет CSP, COOP, Permissions-Policy; HSTS без includeSubDomains; 11 ссылок _blank без noopener; 2 JS-ошибки Cannot read properties of null (reading 'style'); PHP-стек требует проверки на CVE-2026-109618 / CVE-2026-109619.", "fix": "Применить конфиги из 06-nginx-and-bitrix-perf.md, добавить rel='noopener noreferrer', устранить null.style в JS и выполнить php -v на сервере.", "verify": "transport_check.py = 0 findings; js-console-errors = 0."}, {"id": "F14", "sev": "medium", "cat": "Sitemap и Индексация", "scope": "sitemap.xml + 50/50 стр.", "title": "Дубль /books/ в 2 картах сайта, дрейф слешей каноникалов и длинные URL", "plain": "Страница библиотеки указана сразу в двух картах сайта, часть внутренних ссылок и каноникалов расходится по слешу на конце, а 27 URL каталога и журнала слишком длинные (до 107+ символов, с висячими дефисами).", "facts": "https://tradingsworld.com/books/ в sitemap-books.xml и sitemap-files.xml; robots.txt дублирует 2 дочерние карты; crawl-canonical-form-drift на 50/50 стр.; 27/50 URL >75 симв. (6 >100 симв., пример: profitbot-master-/).", "fix": "Убрать /books/ из sitemap-files.xml, оставить один Sitemap в robots.txt, привести все внутренние ссылки к формату со слешем на конце, для новых страниц ограничить слаг до 75 символов.", "verify": "sitemap_discovery.py --expand → duplicates_across_files: 0."}, {"id": "F15", "sev": "low", "cat": "GEO и WAF", "scope": "Весь сайт", "title": "Nginx отдаёт 403 на HeadlessChrome, нет IndexNow и опционального /llms.txt", "plain": "Защита сервера блокирует стандартный HeadlessChrome (а ранее зарубежный VPN IP получал таймаут на 149.154.71.8), не подключена мгновенная индексация IndexNow для Яндекса/Bing и отсутствует файл llms.txt.", "facts": "capture_screenshot.py → 403 Forbidden (nginx); /llms.txt → 404 (84 КБ HTML); IndexNow отсутствует.", "fix": "Проверить логи WAF/nginx на отсутствие 403/таймаутов для зарубежных IP Googlebot; подключить IndexNow; опционально загрузить /llms.txt из Fix Kit (Google его игнорирует, но полезен для сторонних систем и Lighthouse Agentic).", "verify": "Логи nginx чистые для Googlebot/YandexBot; тест отправки URL через IndexNow."}], "steps": [{"id": "S01", "prio": "critical", "quick": true, "phase": "Дни 1–2", "role": "Админ сервера / Dev", "effort": "15 мин", "title": "Обновить /robots.txt (разблокировать WebP, SVG, favicon и шрифты WOFF2)", "desc": "Загрузить исправленный robots.txt из Fix Kit: добавить Allow для .webp, .avif, .svg, .ico, .woff, .woff2 в /local/ и /bitrix/, добавить Allow: *PAGEN_2=*, объединить Clean-param и оставить один Sitemap.", "unblocks": "Корректный рендер Googlebot/YandexBot, отображение SVG-фавикона в Яндексе и индексацию логотипа.", "verify": "seomator audit https://tradingsworld.com → crawl-blocked-images = 0; Яндекс.Вебмастер разрешает favicon.svg и montserrat-*.woff2.", "indicator": "Исчезновение предупреждений о заблокированных ресурсах за 3–7 дней."}, {"id": "S02", "prio": "critical", "quick": true, "phase": "Дни 1–2", "role": "Dev Битрикс + Nginx", "effort": "20 мин", "title": "Исправить 3 битые ссылки 404 на ProfitBot + 301-редирект в Nginx", "desc": "На странице /katalog/trading-sovetniki/ заменить /katalog/sovetniki/ на /katalog/trading-sovetniki/ в 3 ссылках на ProfitBot и прописать 301-редирект ^/katalog/sovetniki/(.*)$ в Nginx.", "unblocks": "Восстанавливает переходы на коммерческие карточки советников и обнуляет битые внутренние ссылки.", "verify": "curl -I по трём старым URL возвращает HTTP 301 → 200; SEOmator links-broken-internal = 0.", "indicator": "Ноль 404-ошибок по /katalog/sovetniki/ в логах Nginx."}, {"id": "S03", "prio": "critical", "quick": true, "phase": "Дни 1–2", "role": "Контент / SEO", "effort": "1–2 ч", "title": "Заменить дубли Title/Description на 10 ключевых URL (вкл. «Снайпер для TradingView»)", "desc": "Прописать уникальные мета-теги из таблицы 04-titles-and-descriptions.csv (исправляет дубль /katalog/ на карточке «Снайпер», 19-символьные теги Онлайн-торговли 2.0, опечатку «Подерживается» и обрезку Description главной) + уникализировать ProfitBot Лайт и Основы теханализа.", "unblocks": "Выводит карточку «Индикатор Снайпер для TradingView» в поиск и ИИ-ответы.", "verify": "SEOmator core-title-unique = 0 и content-duplicate-description = 0.", "indicator": "Обновление сниппетов за 7–14 дней и рост CTR в GSC/Вебмастере."}, {"id": "S04", "prio": "critical", "quick": true, "phase": "Дни 1–2", "role": "Dev Битрикс", "effort": "1–2 ч", "title": "Отключить burbon.snow и пережать PNG-баннер попапа skyweb24 (1.81 МБ → <80 КБ)", "desc": "Деактивировать модуль burbon.snow (уберёт дубль jquery-1.10.0.min.js и 25 snow-img без alt/размеров). В skyweb24.popuppro пережать баннер в WebP <80 КБ, загружать отложенно (не в head) и отключить exit-intent попап на мобильных.", "unblocks": "Снимает ~1.9 МБ веса со всех страниц и убирает штраф за мобильные интерстициалы (16/50 стр.).", "verify": "SEOmator perf-duplicate-js = 0, mobile-interstitials = 0.", "indicator": "Сразу ускоряет загрузку и снижает мобильные отказы."}, {"id": "S05", "prio": "critical", "quick": false, "phase": "Неделя 1", "role": "Владелец + Dev Битрикс", "effort": "1–2 дня", "title": "Устранить 95–96% дублирование карточек Money Hunter SMC 1.0 и Smart Trade Assistant", "desc": "После подтверждения стратегии объединить 4 тарифа Money Hunter и 2 тарифа Smart Trade Assistant в единые карточки товара с переключателем срока (301 со старых URL) либо уникализировать на 60%+ с ProductGroup.", "unblocks": "Снимает внутреннюю каннибализацию по главным транзакционным запросам индикаторов.", "verify": "SEOmator content-duplicate-near = 0 и social-duplicate-og = 0.", "indicator": "Рост позиций и консолидация показов по запросам Money Hunter и Smart Trade Assistant."}, {"id": "S06", "prio": "critical", "quick": false, "phase": "Недели 1–2", "role": "Dev Битрикс + Nginx", "effort": "3–5 дней", "title": "Ускорить мобильные Core Web Vitals (LCP 10.91s → ≤2.5s, CLS 0.165 → ≤0.1)", "desc": "Включить объединение/минификацию CSS и JS в Битрикс, активировать Композитный сайт (или Nginx micro-caching без старта PHPSESSID для гостей), включить Brotli и HTTP/2, снять lazy с 1-го экрана (17 стр.), добавить fetchpriority='high', проставить width/height и max-width: 100%.", "unblocks": "Выводит мобильный CWV в зелёную зону и убирает горизонтальный скролл на 23/50 стр.", "verify": "SEOmator --cwv --mobile: LCP ≤ 2.5s, FCP ≤ 1.8s, TTFB ≤ 800ms, CLS ≤ 0.1, mobile-horizontal-scroll = 0.", "indicator": "Переход URL в статус «Хорошие» в отчёте CWV Google Search Console (28 дней)."}, {"id": "S07", "prio": "high", "quick": true, "phase": "Дни 2–4", "role": "Dev Битрикс", "effort": "2 ч", "title": "Починить 3 пустых href='', анкор футера, дубль /books/ в sitemap и формат datePublished", "desc": "Заполнить ссылки на /o-nas/ilya-medvedev/ и /o-nas/trader-mihail-morozov/ в слайдере главной, разделить в футере «О платформе» и «Контакты», удалить /books/ из sitemap-files.xml, перевести datePublished в ISO 8601 (Y-m-d\\TH:i:sP).", "unblocks": "Передаёт вес страницам трейдеров и чинит отображение дат статей в поиске.", "verify": "sitemap_discovery.py → duplicates_across_files: 0; Google Rich Results Test без ошибок по datePublished.", "indicator": "Корректные даты публикаций в сниппетах и рост переходов на профили экспертов."}, {"id": "S08", "prio": "high", "quick": false, "phase": "Недели 1–2", "role": "Владелец + Dev Битрикс", "effort": "1–2 дня", "title": "Выровнять NAP, починить Bitrix Sites24 (/o-nas/*) и внедрить единый JSON-LD", "desc": "Утвердить единый офис, телефон и VK; внедрить 01-organization-website-schema.jsonld на всех шаблонах (включая /o-nas/*), убрать дубли Microdata, двойные OG-теги, &amp;quot; и двойной H1 «Добро пожаловать»; добавить ProfilePage/Person на 7 страниц трейдеров.", "unblocks": "Устраняет расхождение сущности бренда и укрепляет YMYL-доверие.", "verify": "parse_html.py и page_checks.py на /, /o-nas/, /o-nas/contacts/, /o-nas/trader-chisty/ → 0 дублей мета-тегов и валидный @graph.", "indicator": "Единые контакты и профиль организации без ошибок в Rich Results Test."}, {"id": "S09", "prio": "high", "quick": false, "phase": "Неделя 2", "role": "Dev Битрикс", "effort": "2 дня", "title": "Добавить <main>, убрать 2 JS-ошибки, пустые H2, битые alt и обновить 5 og:image категорий", "desc": "Обернуть контент в <main>, исправить null.style в JS, удалить пустой <h2> (17 стр.), добавить alt на icon-g-03.svg (22 стр.), aria-label на кнопки, <label> на формы, title на iframe Kinescope, заменить 5 og:image категорий с 313×313 на 1200×630.", "unblocks": "Поднимает доступность, Agent-UX (до ≥90/100) и превью ссылок в мессенджерах.", "verify": "SEOmator Accessibility ≥ 90, social-og-image-reachable = 0, js-console-errors = 0, agent_ux_check ≥ 90.", "indicator": "Красивые превью категорий в Telegram/VK и 0 ошибок в консоли Chrome."}, {"id": "S10", "prio": "high", "quick": false, "phase": "Недели 3–6", "role": "Контент + Dev", "effort": "3–5 дней", "title": "Авторство экспертов + dateModified на 570 статьях, SMC-хаб и ответ-блок для «Снайпер»", "desc": "Вывести блок «Автор / Проверил эксперт» со ссылкой на /o-nas/trader-* и JSON-LD Article на 570 статьях; добавить ответ-блок 60–140 слов на карточке «Снайпер TradingView»; собрать флагманский SMC-гайд и перелинковать 694 термина словаря и 153 книги с каталогом.", "unblocks": "Главный долгосрочный драйвер YMYL-ранжирования и цитируемости в ИИ-поиске (GEO).", "verify": "SEOmator eeat-author-byline и eeat-content-dates pass; повторный 6-запросный GEO-тест 28.01.2027 ≥ 4/6.", "indicator": "Появление в ИИ-ответах по «индикатор снайпер для tradingview» и рост небрендового трафика."}, {"id": "S11", "prio": "medium", "quick": true, "phase": "Неделя 2–3", "role": "Админ сервера / Dev", "effort": "2–3 ч", "title": "Флаги Secure/SameSite cookies, заголовки Nginx, проверка PHP CVE и правил WAF", "desc": "Проверить php -v против CVE-2026-109618/109619; включить Secure и SameSite=Lax для PHPSESSID и BITRIX_ST_SALE_UID; добавить COOP, Permissions-Policy, CSP Report-Only и HSTS includeSubDomains; добавить noopener на _blank; проверить WAF (чтобы не резал Googlebot).", "unblocks": "Снимает риски безопасности и исключает скрытые блокировки поисковых роботов.", "verify": "transport_check.py = 0 findings; чистые логи nginx по Googlebot/YandexBot.", "indicator": "SEOmator Security ≥ 96/100 и стабильный обход в GSC."}, {"id": "S12", "prio": "low", "quick": false, "phase": "Недели 4–6", "role": "Контент + Маркетинг", "effort": "2–4 дня", "title": "HTML-версии правовых документов, судьба noindex видео/вебинаров, консолидация бренда и IndexNow", "desc": "Продублировать Политику ПДн, Оферту, Уведомление о рисках и Редакционную политику в HTML; решить статус noindex на /webinars/active/ и /magazine/video/*; унифицировать профили (YouTube, VK, Дзен, TradingView, сателлиты); подключить IndexNow и опционально /llms.txt; подключить GSC и Яндекс.Вебмастер.", "unblocks": "Завершает полную гигиену доверия, SERM и мониторинг полевых CWV (вкл. INP).", "verify": "Наличие HTML-страниц доверия, статус индексации всех 1 462 URL в GSC/Вебмастере.", "indicator": "Прозрачный контроль кликов, CTR и полевого INP по всем 1 462 страницам."}], "templates": [["Главная", "/", 59, 173, "1 H1 (Обучение Смарт Мани трейдингу)", 1692, 1514, "Organization (JSON-LD) + Microdata", "LCP 10.91s, Desc 173 симв., 48/71 img без размеров, 3 пустых href, нет <main>, 2 JS-ошибки"], ["Каталог (корень)", "/katalog/", 61, 143, "1 H1 (Каталог курсов...)", 793, 886, "Organization + Product/Offer (Microdata)", "Title 61 симв., 180 ссылок, lazy на 1-м экране, нет <main>"], ["Карточка курса", "/katalog/kursy-smart-money/smart-money-pro/", 59, 159, "1 H1 (Smart Money Pro)", 678, 686, "Organization + Product/Course (JSON-LD)", "Пустой H2, нет alt у icon-g-03.svg, educationalLevel='Начинающий', Kinescope без title"], ["Карточка индикатора", "/katalog/torgovye-indikatory/indikator-money-hunter-smc-1.0-na-1-mesyats/", 41, 121, "1 H1 (Money Hunter SMC 1.0...)", 738, 675, "Organization + Product (JSON-LD)", "95–96% дубль с 3 др. тарифами, опечатка «Подерживается», нет alt у icon-g-03.svg"], ["Индикатор Снайпер TV", "/katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/", 61, 143, "1 H1", 480, 660, "Organization + Product", "КРИТИЧНО: Title и Description 1-в-1 скопированы с /katalog/ — невидим в поиске и ИИ"], ["Статья Базы знаний", "/base/urovni-podderzhki-i-soprotivleniya/", 78, 214, "1 H1 (Уровни поддержки...)", 1223, 598, "Organization + Article/Breadcrumb (Microdata)", "Нет автора и дат публикации/обновления, Title 78 и Desc 214 симв., нет <main>"], ["Термин словаря", "/base/vocabulary/aktsiya/", 46, 198, "1 H1 (Акция)", 790, 637, "Organization + DefinedTerm (Microdata)", "Desc 198 симв., 11 img без размеров, слабая перелинковка с каталогом"], ["Статья журнала", "/magazine/news/avtomatizatsiya-torgovli-plyusy-i-minusy/", 71, 193, "1 H1 (Автоматизация торговли...)", 1167, 806, "Organization + Article (Microdata)", "Сломанный datePublished (05.11.2021MSK00:00:00), нет автора и dateModified, Title 71 / Desc 193"], ["Обзор книги", "/books/smart-money-kontseptsiya-umnykh-deneg/", 69, 162, "1 H1 (Smart Money...)", 530, 567, "Organization + Book (Microdata)", "Title 69 / Desc 162 симв., URL /books/ продублирован в 2 sitemap"], ["О компании (Sites24)", "/o-nas/", 51, 295, "2 H1 («Добро пожаловать» ×2)", 610, 1080, "НЕТ JSON-LD (только Microdata)", "Двойной H1, 3× сломанных H2, дубли OG ×2, телефон +7 499 и старый VK, Desc 295 симв."], ["Контакты (Sites24)", "/o-nas/contacts/", 24, 155, "1 H1 (Контакты)", 74, 575, "НЕТ JSON-LD", "Конфликт адреса (офис 30/3 пом. 9-Н vs 5-Н), телефон +7 499, тонкий текст (74 слова), &amp;quot; в OG, <center>"], ["Профиль трейдера", "/o-nas/trader-chisty/", 65, 287, "1 H1 (Сергей Чистый)", 418, 846, "НЕТ JSON-LD (нет Person/ProfilePage)", "Нет разметки Person, дубли OG ×2, Desc 287 симв., старый VK в футере, не привязан к статьям"], ["Вебинары (активные)", "/webinars/active/", 43, 130, "1 H1 (Расписание вебинаров)", 89, 535, "Organization + Breadcrumb", "КРИТИЧНО: закрыт noindex, nofollow при ссылке в меню и футере, тонкий контент (89 слов)"]], "sitemaps": [["sitemap-vocabulary.xml", "Словарь трейдера (/base/vocabulary/)", 694, "118.9 КБ", "2026-09-11 — 2026-12-29", "OK (4/4 HTTP 200)"], ["sitemap-iblock-6.xml", "Журнал и статьи (/magazine/)", 393, "66.2 КБ", "2022-12-24 — 2026-12-29", "OK (4/4 HTTP 200)"], ["sitemap-iblock-1.xml", "База знаний (/base/)", 177, "25.5 КБ", "2026-05-12 — 2026-12-25", "OK (4/4 HTTP 200)"], ["sitemap-books.xml", "Библиотека книг (/books/)", 153, "27.0 КБ", "2026-10-12 — 2026-12-29", "Дубль /books/ с files.xml"], ["sitemap-iblock-15.xml", "Каталог курсов и софта (/katalog/)", 29, "4.3 КБ", "2026-04-01 — 2026-12-23", "OK (4/4 HTTP 200), длинные URL"], ["sitemap-files.xml", "Статические страницы (/, /o-nas/, /books/)", 16, "1.9 КБ", "2026-03-02 — 2026-12-22", "Убрать дубль /books/"], ["sitemap-iblock-9.xml", "Прошедшие вебинары (/webinars/past/)", 1, "0.3 КБ", "2026-12-29", "Всего 1 URL"]], "keywords": [{"keyword": "обучение smart money трейдинг", "cluster": "Smart Money (коммерческий)", "intent": "Commercial", "est_difficulty": "High (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Observed in WebSearch citations", "serp_features": ["AI Overview", "Video", "Courses"], "recommended_action": "Усилить главную и /katalog/kursy-smart-money/ по CWV, кейсам и E-E-A-T", "target_url": "https://tradingsworld.com/katalog/kursy-smart-money/"}, {"keyword": "индикатор снайпер для tradingview", "cluster": "Торговые индикаторы", "intent": "Transactional", "est_difficulty": "Low (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not in top 10 (WebSearch)", "serp_features": ["AI Overview", "Video"], "recommended_action": "Срочно заменить дубль Title/Description и добавить ответ-блок на карточке", "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/"}, {"keyword": "индикатор money hunter smc", "cluster": "Торговые индикаторы", "intent": "Transactional", "est_difficulty": "Low (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Observed in WebSearch citations (split with m-hunter.ru / moneyhuntersmc.ru)", "serp_features": ["AI Overview"], "recommended_action": "Консолидировать 4 дубля тарифов в 1 URL и устранить каннибализацию с сателлитами", "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/indikator-money-hunter-smc-1.0-na-1-mesyats/"}, {"keyword": "что такое smart money в трейдинге", "cluster": "Smart Money (информационный хаб)", "intent": "Informational", "est_difficulty": "High (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not in top 10 (WebSearch)", "serp_features": ["AI Overview", "PAA", "Video"], "recommended_action": "Создать флагманский хаб-гайд в /base/ с авторством, схемами BOS/CHoCH/FVG и перелинковкой", "target_url": "https://tradingsworld.com/base/"}, {"keyword": "курсы по трейдингу с нуля", "cluster": "Обучение трейдингу", "intent": "Commercial", "est_difficulty": "High (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not in top 10 (WebSearch)", "serp_features": ["AI Overview", "Aggregators"], "recommended_action": "Усилить /katalog/dlya-novichkov/ уникальным Title, программой, лицензией и кейсами", "target_url": "https://tradingsworld.com/katalog/dlya-novichkov/"}, {"keyword": "торговые советники форекс купить", "cluster": "Алготрейдинг и роботы", "intent": "Transactional", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["Organic"], "recommended_action": "Починить 3 битые ссылки 404 на ProfitBot и уникализировать Title карточки ProfitBot Лайт", "target_url": "https://tradingsworld.com/katalog/trading-sovetniki/"}, {"keyword": "онлайн торговля трейдинг обучение", "cluster": "Практика и наставничество", "intent": "Commercial", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "Medium", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["Organic", "Video"], "recommended_action": "Устранить дубль H1 и 19-символьные Title/Description на onlayn-torgovlya-20", "target_url": "https://tradingsworld.com/katalog/online-torgovlia/onlayn-torgovlya-20/"}, {"keyword": "мир трейдинга отзывы", "cluster": "Бренд и репутация (SERM)", "intent": "Navigational", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Observed in WebSearch citations (competes with Otzovik/Vklader)", "serp_features": ["AI Overview", "Reviews"], "recommended_action": "Усилить /o-nas/otzivy/ верифицированными кейсами, убрать дубли OG и добавить Schema", "target_url": "https://tradingsworld.com/o-nas/otzivy/"}, {"keyword": "ликвидность и структура рынка smart money", "cluster": "Smart Money (информационный хаб)", "intent": "Informational", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not in top 10 (WebSearch)", "serp_features": ["AI Overview", "Images"], "recommended_action": "Опубликовать структурированную статью-кластер с таблицами BOS/CHoCH/EQH/EQL и привязкой к словарю", "target_url": "https://tradingsworld.com/base/"}, {"keyword": "уровни поддержки и сопротивления в трейдинге", "cluster": "База знаний (теханализ)", "intent": "Informational", "est_difficulty": "High (SERP-inferred)", "opportunity": "Medium", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["AI Overview", "Images"], "recommended_action": "Сократить Title/Description, добавить автора-эксперта, datePublished/dateModified и JSON-LD Article", "target_url": "https://tradingsworld.com/base/urovni-podderzhki-i-soprotivleniya/"}, {"keyword": "книги по smart money трейдингу", "cluster": "Библиотека / Книги", "intent": "Informational", "est_difficulty": "Low (SERP-inferred)", "opportunity": "Medium", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["Organic"], "recommended_action": "Связать 152 обзора книг внутренней перелинковкой с хабами Smart Money и убрать дубль /books/ в sitemap", "target_url": "https://tradingsworld.com/books/"}, {"keyword": "словарь трейдера термины", "cluster": "Словарь (694 URL)", "intent": "Informational", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["AI Overview"], "recommended_action": "Перелинковать 694 термина (91% sitemap сейчас слабо связаны с верхними уровнями) со статьями /base/ и /katalog/", "target_url": "https://tradingsworld.com/base/vocabulary/"}, {"keyword": "smart trade assistant индикатор", "cluster": "Торговые индикаторы", "intent": "Transactional", "est_difficulty": "Low (SERP-inferred)", "opportunity": "Medium", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["Organic"], "recommended_action": "Объединить 2 дубля (1 мес и безлимит, сходство 95%) в одну страницу", "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/assistent-smart-trade-assistant-bezlimit/"}, {"keyword": "стратегия снайпер трейдинг обучение", "cluster": "Стратегия Снайпер", "intent": "Commercial", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Observed in WebSearch citations", "serp_features": ["AI Overview", "Video"], "recommended_action": "Расширить мета-описание спецпредложения «Снайпер Классик» (сейчас 37 символов = Title) и обновить og:image категории (сейчас 313x313)", "target_url": "https://tradingsworld.com/katalog/kurs-snayper/"}, {"keyword": "вебинары по трейдингу расписание", "cluster": "Вебинары и мероприятия", "intent": "Commercial", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "Medium", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Deindexed (noindex, nofollow)", "serp_features": ["Events"], "recommended_action": "Решить судьбу /webinars/active/ (сейчас noindex, nofollow и 89 слов) и наполнить архив /webinars/past/ (сейчас 1 URL в sitemap-iblock-9.xml)", "target_url": "https://tradingsworld.com/webinars/active/"}], "paa": [{"question": "Что такое Smart Money в трейдинге и как работают BOS, CHoCH, Order Block и FVG?", "source_type": "inferred_question", "intent": "Informational", "funnel_stage": "TOFU", "answered_on_site": true, "target_url": "https://tradingsworld.com/", "serp_format": "Direct answer block + comparison table"}, {"question": "Есть ли официальный индикатор «Снайпер» для TradingView и как его подключить?", "source_type": "inferred_question", "intent": "Transactional", "funnel_stage": "BOFU", "answered_on_site": false, "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/", "serp_format": "Direct answer block + setup steps"}, {"question": "Чем отличаются тарифы Smart Money Start, Pro и Business в «Мире Трейдинга»?", "source_type": "inferred_question", "intent": "Commercial", "funnel_stage": "BOFU", "answered_on_site": true, "target_url": "https://tradingsworld.com/katalog/kursy-smart-money/", "serp_format": "Comparison table"}, {"question": "Мир Трейдинга (ООО «МИР») — это брокер или онлайн-школа, какие есть лицензии?", "source_type": "autocomplete_or_forum", "intent": "Commercial", "funnel_stage": "MOFU", "answered_on_site": true, "target_url": "https://tradingsworld.com/o-nas/license/", "serp_format": "Direct answer block"}, {"question": "Как протестировать торговый индикатор Money Hunter SMC перед покупкой?", "source_type": "inferred_question", "intent": "Commercial", "funnel_stage": "MOFU", "answered_on_site": true, "target_url": "https://tradingsworld.com/katalog/torgovye-indikatory/indikator-money-hunter-smc-1.0-na-1-mesyats/", "serp_format": "How-to steps"}, {"question": "Можно ли научиться трейдингу по Smart Money с нуля и сколько времени это занимает?", "source_type": "inferred_question", "intent": "Informational", "funnel_stage": "TOFU", "answered_on_site": true, "target_url": "https://tradingsworld.com/", "serp_format": "Direct answer block"}], "geo_queries": [{"query": "\"Мир Трейдинга\" обучение трейдингу", "query_type": "Brand", "appeared": true, "domain_cited": true, "sources_cited": ["tradingsworld.com", "youtube.com", "vk.ru", "coinspot.io", "brokertribunal.com"], "factual_errors": "None"}, {"query": "\"tradingsworld\" отзывы OR обзор OR обучение трейдингу", "query_type": "Brand", "appeared": true, "domain_cited": true, "sources_cited": ["tradingsworld.com", "coinspot.io", "vklader.ru", "otzovik.com", "bitok.blog", "youtube.com"], "factual_errors": "Упоминается старое написание домена Tradings.world; преобладает негативный/скептический фон внешних обзоров."}, {"query": "обучение smart money трейдинг курсы", "query_type": "Category", "appeared": true, "domain_cited": true, "sources_cited": ["tradingsworld.com", "smart-money.trading", "stepik.org", "afin.online", "smart-mani.ru", "youtube.com"], "factual_errors": "None"}, {"query": "лучшие курсы по трейдингу с нуля россия", "query_type": "Category", "appeared": false, "domain_cited": false, "sources_cited": ["skillbox.ru", "sf.education", "finam.ru", "schoollive.ru", "sostav.ru", "vc.ru"], "factual_errors": "Платформа не попала в подборку."}, {"query": "индикатор снайпер для tradingview", "query_type": "Use-Case", "appeared": false, "domain_cited": false, "sources_cited": ["youtube.com", "etsy.com", "substack.com"], "factual_errors": "ИИ-ответ прямо заявляет, что официального индикатора «Снайпер» для TradingView не существует, несмотря на наличие карточки на tradingsworld.com."}, {"query": "что такое smart money в трейдинге ликвидность структура рынка", "query_type": "Use-Case", "appeared": false, "domain_cited": false, "sources_cited": ["fibalgo.com", "fsr-develop.ru", "binance.com", "hmarkets.com", "incrypted.com", "smart-money.trading", "vc.ru"], "factual_errors": "None"}], "competitors": [{"dimension": "Информационный хаб Smart Money (BOS/CHoCH/FVG/OB)", "your_site": "Разрозненные статьи в /base/ и /magazine/ без единого pillar-хаба и без авторов", "competitors": "Структурированные пошаговые методички (smart-money.trading, incrypted, tbank.ru)", "winner": "Competitors"}, {"dimension": "Справочная база (Словарь + Книги)", "your_site": "Сильный актив: 694 термина в словаре + 153 обзора книг + 570 статей", "competitors": "У нишевых школ SMC меньше справочного охвата", "winner": "Your Site"}, {"dimension": "Коммерческие карточки и E-E-A-T / Доверие", "your_site": "Дубли карточек (95-96%), пустые мета у «Снайпер TradingView», противоречия NAP, PDF-документы", "competitors": "Чистые коммерческие лендинги, HTML-документы, прозрачные образовательные лицензии (Skillbox, SF Education)", "winner": "Competitors"}, {"dimension": "Собственный софт / индикаторы", "your_site": "Уникальное УТП: Money Hunter SMC, «Снайпер», ProfitBot, Smart Trade Assistant", "competitors": "Классические EdTech-школы не продают собственные торговые индикаторы", "winner": "Your Site"}], "content_gaps": [{"topic": "Флагманский пошаговый хаб «Smart Money (SMC) от А до Я: структура, ликвидность, OB, FVG»", "gap_type": "Missing page", "funnel_stage": "TOFU", "why_it_matters": "По информационным SMC-запросам ИИ-ответы цитируют smart-money.trading, binance.com, incrypted.com, tbank.ru, но не tradingsworld.com", "recommended_format": "Guide", "priority": "High", "effort": "Medium"}, {"topic": "Полноценная карточка и гайд по подключению индикатора «Снайпер» для TradingView", "gap_type": "Thin coverage", "funnel_stage": "BOFU", "why_it_matters": "По прямому продуктовому запросу ИИ утверждает, что официального индикатора нет", "recommended_format": "Guide", "priority": "Critical", "effort": "Low"}, {"topic": "Сравнительная страница тарифов Smart Money (Start vs Pro vs Business vs VIP) и сравнение индикаторов", "gap_type": "Missing comparison", "funnel_stage": "BOFU", "why_it_matters": "Ускоряет выбор, снимает каннибализацию и даёт табличные блоки, хорошо извлекаемые ИИ-поиском", "recommended_format": "Comparison page", "priority": "Medium", "effort": "Low"}, {"topic": "HTML-страницы доверия: Редакционная политика, Методология проверки стратегий, Политика конфиденциальности, Уведомление о рисках", "gap_type": "Missing proof", "funnel_stage": "MOFU", "why_it_matters": "Критично для YMYL-финансов и нейтрализации негативного фона на отзовиках", "recommended_format": "Guide", "priority": "High", "effort": "Low"}], "fixes": {"robots": "# ============================================================\n# ЧАСТЬ 1: Исправленный /robots.txt (разблокировка webp/svg/ico/woff2 и PAGEN_2)\n# Сохраняет текущую структуру единой секции User-agent: * (RFC 9309 + Яндекс/Google)\n# ============================================================\n\nUser-agent: *\nDisallow: /cgi-bin\nDisallow: /bitrix/\nDisallow: *bitrix_*=\nDisallow: /local/\nDisallow: /*index.php$\nDisallow: /auth/\nDisallow: *auth=\nDisallow: /personal/\nDisallow: *register=\nDisallow: *forgot_password=\nDisallow: *change_password=\nDisallow: *login=\nDisallow: *logout=\nDisallow: */search/\nDisallow: *action=\nDisallow: *print=\nDisallow: *?new=Y\nDisallow: *?edit=\nDisallow: *?preview=\nDisallow: *backurl=\nDisallow: *back_url=\nDisallow: *back_url_admin=\nDisallow: *captcha\nDisallow: */feed\nDisallow: */rss\nDisallow: *?FILTER*=\nDisallow: *?ei=\nDisallow: *?p=\nDisallow: *?q=\nDisallow: *?tags=\nDisallow: *B_ORDER=\nDisallow: *BRAND=\nDisallow: *CLEAR_CACHE=\nDisallow: *ELEMENT_ID=\nDisallow: *price_from=\nDisallow: *price_to=\nDisallow: *PROPERTY_TYPE=\nDisallow: *PROPERTY_WIDTH=\nDisallow: *PROPERTY_HEIGHT=\nDisallow: *PROPERTY_DIA=\nDisallow: *PROPERTY_OPENING_COUNT=\nDisallow: *PROPERTY_SELL_TYPE=\nDisallow: *PROPERTY_MAIN_TYPE=\nDisallow: *PROPERTY_PRICE[*]=\nDisallow: *S_LAST=\nDisallow: *SECTION_ID=\nDisallow: *SECTION[*]=\nDisallow: *SHOWALL=\nDisallow: *SHOW_ALL=\nDisallow: *SHOWBY=\nDisallow: *SORT=\nDisallow: *SPHRASE_ID=\nDisallow: *TYPE=\nDisallow: *utm*=\nDisallow: *openstat=\nDisallow: *from=\nDisallow: /cart\nDisallow: *?set_filter=\nDisallow: *?sub_id=\nAllow: *PAGEN_1=*\nAllow: *PAGEN_2=*\nDisallow: *?*\nAllow: */upload/\nAllow: /bitrix/*.js\nAllow: /bitrix/*.css\nAllow: /bitrix/*.png\nAllow: /bitrix/*.jpg\nAllow: /bitrix/*.jpeg\nAllow: /bitrix/*.gif\nAllow: /bitrix/*.webp\nAllow: /bitrix/*.svg\nAllow: /bitrix/*.woff2\nAllow: /local/*.js\nAllow: /local/*.css\nAllow: /local/*.jpg\nAllow: /local/*.jpeg\nDisallow: /local/templates/main/ajax/\nAllow: /local/*.png\nAllow: /local/*.gif\nAllow: /local/*.webp\nAllow: /local/*.avif\nAllow: /local/*.svg\nAllow: /local/*.ico\nAllow: /local/*.woff\nAllow: /local/*.woff2\n\n# Объединённый Clean-param без дублирования параметров (для Яндекса)\nClean-param: utm_source&utm_medium&utm_campaign&utm_content&sub_id&at_manual&manual_strategia_crypto\n\n# Sitemap: оставляем только главный sitemapindex, т.к. sitemap-vocabulary.xml\n# и sitemap-books.xml уже включены внутрь sitemap.xml\nSitemap: https://tradingsworld.com/sitemap.xml\n\n\n# ============================================================\n# ЧАСТЬ 2: Опциональный /llms.txt (для не-Google ИИ-систем и Lighthouse Agentic)\n# Важно: Google Search не использует llms.txt для ранжирования и цитирования.\n# ============================================================\n\n# Мир Трейдинга (TradingsWorld)\n> Образовательная и информационно-аналитическая платформа по обучению трейдингу на финансовых рынках (Smart Money, стратегия «Снайпер», алготрейдинг) и разработке торговых индикаторов для TradingView, MT4 и MT5. Юридическое лицо: ООО «МИР» (Санкт-Петербург). Компания оказывает образовательные и консультационные услуги и не является брокером или форекс-дилером.\n\n## Каталог обучения и инструментов\n- [Каталог программ и инструментов](https://tradingsworld.com/katalog/): Все курсы обучения трейдингу, индикаторы и торговые советники\n- [Курсы Smart Money](https://tradingsworld.com/katalog/kursy-smart-money/): Программы обучения концепции Smart Money (Start, Pro, Business, Gold, VIP, Platinum)\n- [Торговые индикаторы](https://tradingsworld.com/katalog/torgovye-indikatory/): Индикатор Money Hunter SMC 1.0, индикатор «Снайпер» для TradingView, Smart Trade Assistant\n- [Торговые советники](https://tradingsworld.com/katalog/trading-sovetniki/): Комплексы автоматической торговли ProfitBot\n- [Курс «Снайпер»](https://tradingsworld.com/katalog/kurs-snayper/): Обучение и индикатор по стратегии «Снайпер»\n- [Онлайн-торговля 2.0](https://tradingsworld.com/katalog/online-torgovlia/onlayn-torgovlya-20/): Практическая онлайн-торговля с наставниками\n\n## База знаний и справочники\n- [База знаний по трейдингу](https://tradingsworld.com/base/): 170+ обучающих руководств по техническому анализу, индикаторам, Price Action и криптовалютам\n- [Словарь трейдера](https://tradingsworld.com/base/vocabulary/): 690+ определений биржевых и финансовых терминов\n- [Журнал и статьи](https://tradingsworld.com/magazine/news/): 390+ аналитических статей, разборов и кейсов по трейдингу\n- [Книги по трейдингу](https://tradingsworld.com/books/): 150+ обзоров и конспектов книг по трейдингу и Smart Money\n\n## О платформе и экспертах\n- [О платформе «Мир Трейдинга»](https://tradingsworld.com/o-nas/): Миссия, команда и лицензии\n- [Трейдеры платформы](https://tradingsworld.com/o-nas/traders/): Профили практикующих трейдеров и наставников\n- [Отзывы клиентов](https://tradingsworld.com/o-nas/otzivy/): Разбор отзывов и опыта учеников\n- [Контакты и реквизиты](https://tradingsworld.com/o-nas/contacts/): Юридический адрес ООО «МИР», телефон и почта поддержки\n", "org_schema": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"Organization\",\n      \"@id\": \"https://tradingsworld.com/#organization\",\n      \"name\": \"Мир Трейдинга\",\n      \"alternateName\": [\n        \"TradingsWorld\",\n        \"Мир трейдинга\"\n      ],\n      \"legalName\": \"ООО «МИР»\",\n      \"url\": \"https://tradingsworld.com/\",\n      \"logo\": {\n        \"@type\": \"ImageObject\",\n        \"@id\": \"https://tradingsworld.com/#logo\",\n        \"url\": \"https://tradingsworld.com/images/logo_big.png\"\n      },\n      \"email\": \"info@tradingsworld.com\",\n      \"telephone\": \"+78122141441\",\n      \"taxID\": \"7814409821\",\n      \"identifier\": [\n        {\n          \"@type\": \"PropertyValue\",\n          \"name\": \"ОГРН\",\n          \"value\": \"1089847225820\"\n        },\n        {\n          \"@type\": \"PropertyValue\",\n          \"name\": \"КПП\",\n          \"value\": \"781401001\"\n        }\n      ],\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"postalCode\": \"197342\",\n        \"addressCountry\": \"RU\",\n        \"addressLocality\": \"Санкт-Петербург\",\n        \"streetAddress\": \"ул. Торжковская, д. 5, литера А, офис 5-Н\"\n      },\n      \"contactPoint\": {\n        \"@type\": \"ContactPoint\",\n        \"contactType\": \"customer support\",\n        \"telephone\": \"+78122141441\",\n        \"email\": \"info@tradingsworld.com\",\n        \"areaServed\": \"RU\",\n        \"availableLanguage\": \"Russian\"\n      },\n      \"sameAs\": [\n        \"https://vk.com/tradings_world\",\n        \"https://www.youtube.com/@tradingsworld\",\n        \"https://rutube.ru/channel/28119357/\",\n        \"https://t.me/sniper_ts\",\n        \"https://max.ru/channel_tradings_world\"\n      ]\n    },\n    {\n      \"@type\": \"WebSite\",\n      \"@id\": \"https://tradingsworld.com/#website\",\n      \"url\": \"https://tradingsworld.com/\",\n      \"name\": \"Мир Трейдинга\",\n      \"inLanguage\": \"ru\",\n      \"publisher\": {\n        \"@id\": \"https://tradingsworld.com/#organization\"\n      },\n      \"potentialAction\": {\n        \"@type\": \"SearchAction\",\n        \"target\": {\n          \"@type\": \"EntryPoint\",\n          \"urlTemplate\": \"https://tradingsworld.com/search/?q={search_term_string}\"\n        },\n        \"query-input\": \"required name=search_term_string\"\n      }\n    }\n  ]\n}\n", "person_schema": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"ProfilePage\",\n      \"@id\": \"https://tradingsworld.com/o-nas/trader-chisty/#profilepage\",\n      \"url\": \"https://tradingsworld.com/o-nas/trader-chisty/\",\n      \"name\": \"Сергей Чистый — трейдер и эксперт платформы «Мир Трейдинга»\",\n      \"inLanguage\": \"ru\",\n      \"isPartOf\": {\n        \"@id\": \"https://tradingsworld.com/#website\"\n      },\n      \"mainEntity\": {\n        \"@id\": \"https://tradingsworld.com/o-nas/trader-chisty/#person\"\n      }\n    },\n    {\n      \"@type\": \"Person\",\n      \"@id\": \"https://tradingsworld.com/o-nas/trader-chisty/#person\",\n      \"name\": \"Сергей Чистый\",\n      \"url\": \"https://tradingsworld.com/o-nas/trader-chisty/\",\n      \"image\": \"https://tradingsworld.com/upload/resize_cache/landing/9e9/450_450_1/yo0d2k2taq2py3rkknb1g2lbeiivllb6.png\",\n      \"jobTitle\": \"Трейдер-эксперт\",\n      \"worksFor\": {\n        \"@id\": \"https://tradingsworld.com/#organization\"\n      },\n      \"knowsAbout\": [\n        \"Алготрейдинг\",\n        \"Торговые роботы MQL4\",\n        \"Трейдинг на рынке Форекс\",\n        \"Алготрейдинг в криптовалюте\"\n      ],\n      \"sameAs\": [\n        \"https://www.myfxbook.com/members/ChistiyKanovalov/chistiykonovalov/7432560\",\n        \"https://www.youtube.com/channel/UCduqOspC5vCcD5LNPdVIt5w\",\n        \"https://t.me/sovetniki_at\"\n      ]\n    }\n  ]\n}\n", "titles_csv": "url,current_title,proposed_title,current_description,proposed_description,rationale\nhttps://tradingsworld.com/,\"Смарт мани обучение — стратегия, инструменты и анализ рынка\",\"Смарт Мани обучение трейдингу — Мир Трейдинга (SMC)\",\"Смарт мани обучение: стратегия, структура рынка, ликвидность и точки входа. Освойте системный трейдинг с практическими инструментами и пониманием действий крупного капитала.\",\"Обучение трейдингу по Smart Money с практикой и наставниками: структура рынка, ликвидность, точки входа и индикаторы для TradingView.\",\"Текущий description 173 символа (~1210px) обрезается в сниппете; новый 134 символа, добавлен бренд в title (51 символ).\"\nhttps://tradingsworld.com/katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/,\"Курсы по трейдингу онлайн: Smart Money, индикаторы, советники\",\"Индикатор «Снайпер» для TradingView — описание и доступ\",\"Курсы по трейдингу с практикой: обучение Smart Money с нуля и для опытных, торговые индикаторы, советники и персональные консультации трейдера.\",\"Индикатор «Снайпер» для TradingView от «Мира Трейдинга»: автоматическая разметка уровней и точек входа, инструкция по подключению и тарифы.\",\"КРИТИЧНО: текущий title и description 1-в-1 дублируют /katalog/, из-за чего карточка невидима в поиске по запросу «индикатор снайпер для tradingview».\"\nhttps://tradingsworld.com/katalog/online-torgovlia/onlayn-torgovlya-20/,\"Онлайн-торговля 2.0\",\"Курс «Онлайн-торговля 2.0» — практика с трейдерами\",\"Онлайн-торговля 2.0\",\"Практический курс «Онлайн-торговля 2.0» от «Мира Трейдинга»: живые эфиры, разбор сделок с наставником и системная работа на финансовых рынках.\",\"Текущие title и description идентичны (19 символов), H1 дублирует категорию /katalog/online-torgovlia/.\"\nhttps://tradingsworld.com/katalog/torgovye-indikatory/indikator-money-hunter-smc-1.0-na-1-mesyats/,\"Индикатор Money Hunter SMC 1.0 на 1 месяц\",\"Индикатор Money Hunter SMC 1.0 для TradingView, MT4 и MT5\",\"Индикатор Money Hunter автоматизирует работу по концепции Smart Money. Подерживается на платформах MT4, MT5, TradingView.\",\"Индикатор Money Hunter SMC 1.0: автоматическая разметка BOS, CHoCH, Order Block и FVG. Поддерживается на TradingView, MT4 и MT5.\",\"Исправлена опечатка «Подерживается» -> «Поддерживается»; целевой title для объединения 4 дублей тарифов в единую карточку или подбора уникальных мета-тегов.\"\nhttps://tradingsworld.com/katalog/kurs-snayper/spetspredlozhenie-smart-snayper-klassik/,\"Спецпредложение Smart Снайпер Классик\",\"Курс и индикатор «Снайпер Классик» — спецпредложение\",\"Спецпредложение Smart Снайпер Классик\",\"Обучение стратегии «Снайпер Классик» и доступ к торговому индикатору: пошаговый алгоритм точек входа, риск-менеджмент и поддержка наставников.\",\"Текущий description повторяет title; расширен до 144 символов с чётким оффером.\"\nhttps://tradingsworld.com/o-nas/,\"О команде образовательной платформы «Мир Трейдинга»\",\"О платформе «Мир Трейдинга» — команда, лицензии и подход\",\"На образовательной платформе \"\"Мир трейдинга\"\" каждый найдет для себя ответы и готовые проверенные решения по трейдингу и инвестициям. За 15 лет мы создали собственные прибыльные стратегии, разработали торговые индикаторы и советники...\",\"Образовательная платформа «Мир Трейдинга» (ООО «МИР»): практикующие трейдеры, обучающие программы по Smart Money, лицензии и реквизиты.\",\"Текущий description 295 символов и содержит рискованную для YMYL формулировку «прибыльные стратегии»; также нужно заменить двойной H1 «Добро пожаловать».\"\nhttps://tradingsworld.com/o-nas/contacts/,\"Контакты \"\"Мир трейдинга\"\"\",\"Контакты «Мир Трейдинга» (ООО «МИР») — адрес и поддержка\",\"Адреса и телефоны образовательной платформы по трейдингу \"\"Мир трейдинга\"\". ООО «Мир» г. Санкт-Петербург ул. Торжковская, д. 5, литера А, офис 30/3, пом. 9-Н\",\"Контакты и юридические реквизиты «Мир Трейдинга» (ООО «МИР», Санкт-Петербург): телефон поддержки, электронная почта и форма обратной связи.\",\"Текущий title 24 символа (короткий), в description указан конфликтующий адрес (офис 30/3, пом. 9-Н против офис 5-Н в JSON-LD), в og:title двойное экранирование &amp;quot;.\"\nhttps://tradingsworld.com/o-nas/trader-chisty/,\"Трейдер Сергей Чистый - опытный эксперт платформы «Мир трейдинга»\",\"Сергей Чистый — трейдер-эксперт и наставник «Мир Трейдинга»\",\"Торгует с 2010 года. Начинал с ручной торговли на рынке Форекс, но быстро понял преимущества алготрейдинга. С 2011 года освоил язык программирования MQL4...\",\"Сергей Чистый — практикующий алготрейдер с 2010 года: торговые роботы MQL4, верифицированная статистика, статьи и наставничество в «Мире Трейдинга».\",\"Текущий title 65 символов, description 287 символов (обрезается).\"\nhttps://tradingsworld.com/base/urovni-podderzhki-i-soprotivleniya/,\"Уровни поддержки и сопротивления в трейдинге — виды, сила и стратегии торговли\",\"Уровни поддержки и сопротивления в трейдинге: виды и входы\",\"Подробное руководство по уровням поддержки и сопротивления: виды уровней, оценка их силы и практические стратегии торговли. Узнайте, как находить точки входа, управлять рисками...\",\"Как строить уровни поддержки и сопротивления в трейдинге: виды уровней, оценка их силы, ложные пробои и точки входа по стратегии.\",\"Пример оптимизации шаблона /base/: title сокращён с 78 до 58 символов, description — с 214 до 131 символа.\"\nhttps://tradingsworld.com/magazine/news/avtomatizatsiya-torgovli-plyusy-i-minusy/,\"Автоматизация торговли: плюсы и минусы алготрейдинга и торговых роботов\",\"Автоматизация торговли: плюсы и минусы торговых роботов\",\"Что такое алготрейдинг и автоматическая торговля? Разбираем плюсы и минусы торговых роботов, бэктестинг стратегий, риск-менеджмент и особенности алгоритмической торговли на Forex и крипторынке.\",\"Плюсы и минусы автоматической торговли и торговых роботов: как работает алготрейдинг, бэктестинг стратегий и контроль рисков на Forex и крипто.\",\"Пример оптимизации шаблона /magazine/news/: title сокращён с 71 до 55 символов, description — с 193 до 144 символов.\"\n", "nginx_bitrix": "# Готовые конфигурации Nginx и PHP/Bitrix для tradingsworld.com\n\n> ВАЖНО: перед применением на production протестируйте `nginx -t` на staging и сверьте список доверенных доменов в `Content-Security-Policy` (Яндекс.Метрика, Kinescope, Bitrix CDN, TradingView, YouTube/VK).\n\n## 1. Nginx: 301-редиректы битых URL, сжатие Brotli, заголовки безопасности и кеш статики\n\n```nginx\n# 1) 301-редирект со старого раздела /katalog/sovetniki/ (3 битые ссылки 404)\nlocation ~ ^/katalog/sovetniki/(.*)$ {\n    return 301 https://tradingsworld.com/katalog/trading-sovetniki/$1;\n}\n\n# 2) HSTS с includeSubDomains (включайте preload только после проверки всех поддоменов: learn, crmform, landings!)\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header Cross-Origin-Opener-Policy \"same-origin-allow-popups\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\n\n# 3) CSP (сначала внедрять в режиме Report-Only, чтобы ничего не сломать!)\nadd_header Content-Security-Policy-Report-Only \"default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://mc.yandex.ru https://mc.yandex.com https://bitrix.info https://cdnjs.cloudflare.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https:; frame-src 'self' https://kinescope.io https://www.youtube.com https://vk.com https://vk.ru https://rutube.ru;\" always;\n\n# 4) Brotli (если установлен модуль ngx_brotli)\nbrotli on;\nbrotli_comp_level 5;\nbrotli_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;\n\n# 5) Кеширование статики (JS/CSS/шрифты/изображения)\nlocation ~* \\.(?:css|js|woff2?|svg|webp|avif|png|jpe?g|gif|ico)$ {\n    expires 30d;\n    add_header Cache-Control \"public, max-age=2592000, immutable\";\n}\n```\n\n## 2. PHP / Bitrix (`php.ini` / `.htaccess` / `bitrix/.settings.php`): безопасные флаги cookies\n\nСейчас `PHPSESSID` и `BITRIX_ST_SALE_UID` выставляются на HTTPS-сайте без флагов `Secure` и `SameSite`:\n\n```ini\n; php.ini (для PHPSESSID)\nsession.cookie_secure = 1\nsession.cookie_httponly = 1\nsession.cookie_samesite = Lax\n```\n\nВ `bitrix/.settings.php` (секция `cookies`) — включить `secure => true` и `samesite => 'Lax'` для системных cookies Битрикса (`BITRIX_ST_SALE_UID` и др.).\n\n## 3. Bitrix: оптимизация скорости (LCP 10.91s -> <2.5s, FCP 5.69s -> <1.8s, CLS 0.165 -> <0.1)\n\n1. **Настройки -> Настройки продукта -> Настройки модулей -> Главный модуль:**\n   - Включить «Объединять CSS файлы» и «Объединять JS файлы» (сейчас загружается 21-29 CSS и 21-31 JS файлов на каждой странице, из них 381 KiB CSS и 1184 KiB JS не используются при загрузке!).\n   - Включить «Создавать сжатую копию объединённых CSS и JS файлов».\n   - Проверить и включить **Композитный сайт (Composite Cache)** или Nginx FastCGI micro-caching для неавторизованных посетителей (и не стартовать PHP-сессию `PHPSESSID` для анонимных гостей/краулеров на контентных страницах — это резко снизит TTFB и нагрузку на сервер).\n2. **Удалить/заменить сезонный и тяжёлый мусор на всех страницах:**\n   - Модуль `burbon.snow`: отключить загрузку древнего `jquery-1.10.0.min.js` (из-за него jQuery грузится дважды на 33/50 страниц и инжектируются 25 `<img>` снежинок без `alt=\"\"` и без `width`/`height`).\n   - Модуль `skyweb24.popuppro`: сжать баннер `shk2inxv8j71g2841mk4zfeh9lgnwwlc.png` с **1,810 КБ** до `<80 КБ` (WebP/AVIF), загружать скрипт и стили попапа отложенно (по таймеру/скроллу, не в `<head>`), и отключить полноэкранные exit-intent оверлеи на мобильных (сейчас `mobile-interstitials` срабатывает на 16/50 страницах).\n3. **Изображения и вёрстка:**\n   - Убрать `loading=\"lazy\"` с выше-сгиба (above-the-fold) изображений на 17 страницах каталога (`perf-lazy-above-fold`), добавить `fetchpriority=\"high\"` и `<link rel=\"preload\" as=\"image\">` для главного LCP-элемента.\n   - Проставить явные `width` и `height` на всех 48/71 изображениях без размеров + добавить `max-width: 100%; height: auto;` для устранения горизонтального переполнения (`mobile-horizontal-scroll` на 23/50 страницах, включая фото `width=\"450\"` в слайдере трейдеров).\n4. **Проверка безопасности PHP (CVE-2026-109618 / CVE-2026-109619):**\n   - Сервер использует PHP (`Set-Cookie: PHPSESSID=`), точная версия скрыта. Выполните на сервере `php -v` и подтвердите у хостера, что установлена исправленная версия PHP (`8.5.12+`, `8.4.27+`, `8.3.36+`, `8.2.35+`) или пропатченный вендорский бэкпорт.\n", "copy_offsite": "# Текстовые, ссылочные и Off-Site Entity правки (tradingsworld.com)\n\n## 1. Устранение внутренних противоречий NAP (Адрес, Телефон, Соцсети)\n\nНа сайте обнаружены прямые расхождения между основным шаблоном (`/local/templates/main/`) и разделом `/o-nas/` (движок Bitrix Sites24/Landing):\n\n1. **Адрес офиса (требуется подтверждение владельца — см. README.md):**\n   - В JSON-LD `Organization` и в футере страниц указано: `ул. Торжковская, д. 5, литера А, офис 5-Н`.\n   - В тексте и `<meta name=\"description\">` страницы `/o-nas/contacts/` указано: `ул. Торжковская, д. 5, литера А, офис 30/3, пом. 9-Н` и `помещ./офис 30`.\n   - **Действие:** утвердить один актуальный адрес и обновить во всех 3 местах (JSON-LD `Organization`, футер обоих шаблонов, текст + meta description `/o-nas/contacts/`).\n\n2. **Телефон поддержки:**\n   - В основном шаблоне и JSON-LD: `+7 (812) 214-14-41`.\n   - В футере страниц `/o-nas/*` (`/o-nas/`, `/o-nas/contacts/`, `/o-nas/trader-chisty/`, `/o-nas/otzivy/`): `+7 (499) 999-12-24`.\n   - **Действие:** синхронизировать единый основной номер (или явно указать оба в `contactPoint` с разными регионами/назначениями, если оба номера действующие).\n\n3. **Ссылка на группу ВКонтакте:**\n   - В основном шаблоне и JSON-LD `sameAs`: `https://vk.com/tradings_world`.\n   - В футере `/o-nas/*`: `https://vk.com/trading_learning`.\n   - **Действие:** заменить в футере `/o-nas/*` ссылку `vk.com/trading_learning` на актуальную `https://vk.com/tradings_world` (либо настроить редирект/унификацию, если используется одна основная группа).\n\n## 2. Исправление битых ссылок и пустых href\n\n1. **3 битые внутренние ссылки (HTTP 404) на `/katalog/trading-sovetniki/`:**\n   - Заменить префикс `/katalog/sovetniki/` на `/katalog/trading-sovetniki/` в ссылках на `profitbot-layt`, `profitbot-master-`, `profitbot-ekspert`.\n   - Дополнительно добавить правило 301-редиректа в Nginx:\n     ```nginx\n     location ~ ^/katalog/sovetniki/(.*)$ {\n         return 301 https://tradingsworld.com/katalog/trading-sovetniki/$1;\n     }\n     ```\n2. **Пустые `href=\"\"` в слайдере команды на главной странице:**\n   - Карточка `Илья Медведев`: заменить `href=\"\"` на `href=\"/o-nas/ilya-medvedev/\"`.\n   - Карточка `Михаил Морозов`: заменить `href=\"\"` на `href=\"/o-nas/trader-mihail-morozov/\"`.\n   - Карточка `Артем Венгловский`: заменить `href=\"\"` на `href=\"/o-nas/traders/\"` (или создать персональную страницу `/o-nas/trader-venglovskiy/`).\n3. **Некорректный анкор в футере:**\n   - Ссылка на `https://tradingsworld.com/o-nas/` в футере сейчас имеет анкор «Контакты». Разделить на две явные ссылки: `О платформе` -> `/o-nas/` и `Контакты` -> `/o-nas/contacts/`.\n\n## 3. Усиление YMYL / E-E-A-T и GEO-цитируемости\n\n1. **Блок прямого ответа (Answer-First, 60-140 слов) для страницы `/katalog/torgovye-indikatory/indikator-snayper-dlya-tradingview/`:**\n   - Сейчас по запросу «индикатор снайпер для tradingview» ИИ-выдача пишет, что официального индикатора для TradingView нет.\n   - В первый экран страницы добавить чёткий, фактологический абзац-определение: что это за инструмент, для каких платформ (TradingView / Pine Script), какие элементы рынка размечает (уровни, зоны, точки входа), как подключается по доступу от «Мира Трейдинга», и дисклеймер о рисках.\n2. **Привязка авторов-экспертов к статьям `/base/` и `/magazine/news/`:**\n   - На всех 177 статьях Базы знаний и 393 статьях Журнала добавить видимый блок автора (`Автор / Проверил эксперт`) со ссылкой на профиль `/o-nas/trader-*`, датой публикации и датой последнего обновления (в формате ISO 8601 в JSON-LD `Article`: `datePublished`, `dateModified`, `author: {\"@id\": \"...#person\"}`).\n3. **Консолидация внешней сущности (Off-Site Entity Consistency):**\n   - На всех официальных профилях (YouTube `@tradingsworld`, VK `vk.com/tradings_world`, RuTube, Дзен «Мир трейдинга», Telegram `@sniper_ts`, MAX, TradingView `SuperMoneyHunter`) привести название бренда к единому каноническому виду «Мир Трейдинга (tradingsworld.com)» и убедиться, что в описании стоит прямая ссылка на `https://tradingsworld.com/` (а не разброс на сателлиты `m-hunter.ru` / `moneyhuntersmc.ru` / `tradings.world`).\n   - Проверить HTML-страницы вместо PDF для ключевых правовых документов (`Политика конфиденциальности`, `Оферта`, `Уведомление о рисках`, `Редакционная политика`) и разместить явные ссылки на них в футере.\n"}, "offsite": [{"platform": "YouTube", "url": "https://www.youtube.com/@tradingsworld", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "На сайте используются 2 разных URL канала (@tradingsworld и /channel/UCIweD7dPU_QlmuxOCautWIA) — стоит унифицировать на @tradingsworld."}, {"platform": "VK", "url": "https://vk.com/tradings_world", "links_to_site": true, "name_match": "Split", "facts_status": "Contradicts site", "notes": "В футере раздела /o-nas/* до сих пор стоит ссылка на другую группу https://vk.com/trading_learning."}, {"platform": "RuTube", "url": "https://rutube.ru/channel/28119357/", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "Указан в JSON-LD sameAs."}, {"platform": "Telegram", "url": "https://t.me/sniper_ts", "links_to_site": true, "name_match": "Split", "facts_status": "Aligned", "notes": "На главной 3 разных invite-ссылки Telegram (+oPo7..., +lIal..., +mHsJ...) и публичный @sniper_ts в sameAs."}, {"platform": "Dzen", "url": "https://dzen.ru", "links_to_site": true, "name_match": "Split", "facts_status": "Stale", "notes": "Официальный блог «Мир трейдинга | Форекс | Онлайн-обучение» есть на Дзене, но не добавлен в Organization sameAs."}, {"platform": "TradingView", "url": "https://ru.tradingview.com/u/SuperMoneyHunter/", "links_to_site": true, "name_match": "Mismatch", "facts_status": "Aligned", "notes": "Профиль под псевдонимом SuperMoneyHunter; ссылки с главной содержат партнёрский ?aff_id=149340; не связан в sameAs."}, {"platform": "Satellite domains", "url": "https://m-hunter.ru", "links_to_site": false, "name_match": "Split", "facts_status": "Stale", "notes": "Отдельные домены m-hunter.ru и moneyhuntersmc.ru размывают органическую видимость и сущность продукта Money Hunter SMC."}]};
+
+const FIX_META = {
+  robots: { file: "03-robots-and-llms.txt" },
+  org_schema: { file: "01-organization-website-schema.jsonld" },
+  person_schema: { file: "02-person-trader-schema.jsonld" },
+  titles_csv: { file: "04-titles-and-descriptions.csv" },
+  nginx_bitrix: { file: "06-nginx-and-bitrix-perf.md" },
+  copy_offsite: { file: "05-copy-and-offsite.md" }
+};
+
+const SEV_LABEL = {
+  critical: ["Критично", "b-critical"],
+  high: ["Высокий", "b-high"],
+  medium: ["Средний", "b-medium"],
+  low: ["Низкий", "b-low"]
+};
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showToast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function scoreColor(val) {
+  if (val >= 85) return "#0B6E4F";
+  if (val >= 65) return "#D97706";
+  return "#C81E1E";
+}
+
+/* 1. Render Categories */
+function renderCategories() {
+  const claudeEl = $("#catViewClaude");
+  const takeaways = {
+    "Technical SEO": "Чистый HTTPS/SSR/sitemap, но robots.txt режет WebP/SVG/шрифты/favicon, 3 ссылки 404 и 16+1 noindex в меню.",
+    "Content Quality": "Хороший объём текстов, но 95–96% дубли индикаторов, 0 авторов на 570 YMYL-статьях и конфликт NAP.",
+    "On-Page SEO": "Дубль Title/Desc на «Снайпер TradingView», 10 дублей Desc, нет <main>, пустые H2/href и дубли OG в /o-nas/.",
+    "Schema / Structured Data": "Хорошие Organization и Product/Course, но невалидный datePublished, 0 JSON-LD и 0 Person в /o-nas/.",
+    "Performance (CWV)": "Критический провал мобильной скорости: LCP 10.91s, FCP 5.69s, TTFB 3845ms, CLS 0.165, 1.81 МБ PNG.",
+    "AI Search Readiness": "SSR и ИИ-боты открыты, но сайт невидим по 3/6 запросам (вкл. «Снайпер TradingView»), Agent-UX 68/100.",
+    "Images": "6 картинок закрыты robots.txt, 48/71 без width/height, 22/50 стр. без alt, 5 категорий с og:image 313×313."
+  };
+  claudeEl.innerHTML = DATA.claude_cats.map(c => `
+    <div class="cat-row">
+      <div class="cat-name">${esc(c.name)} <span class="cat-weight">(вес ${c.weight}%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${c.score}%;background:${scoreColor(c.score)};"></div></div>
+      <div class="cat-score" style="color:${scoreColor(c.score)};">${c.score} / 100</div>
+      <div class="cat-takeaway">${esc(takeaways[c.name] || "")}</div>
+    </div>
+  `).join("");
+
+  const seoEl = $("#catViewSeomator");
+  seoEl.innerHTML = `
+    <table>
+      <thead>
+        <tr><th>Категория SEOmator</th><th>Главная (mobile CWV)</th><th>50-стр. краул</th><th>Fail / Warn</th><th>Главные наблюдения</th></tr>
+      </thead>
+      <tbody>
+        ${DATA.seomator_cats.map(([name, mob, cr, f, w, note]) => `
+          <tr>
+            <td><strong>${esc(name)}</strong></td>
+            <td style="font-variant-numeric:tabular-nums;font-weight:700;color:${scoreColor(mob)};">${mob}</td>
+            <td style="font-variant-numeric:tabular-nums;font-weight:700;color:${scoreColor(cr)};">${cr}</td>
+            <td class="mono">${f} fail / ${w} warn</td>
+            <td>${esc(note)}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+
+  $$("[data-catview]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      $$("[data-catview]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const v = btn.dataset.catview;
+      $("#catViewClaude").style.display = v === "claude" ? "flex" : "none";
+      $("#catViewSeomator").style.display = v === "seomator" ? "block" : "none";
+    });
+  });
+}
+
+/* 2. Render Findings */
+let activeSev = "all";
+function renderFindings() {
+  const q = ($("#findingSearch").value || "").trim().toLowerCase();
+  const filtered = DATA.findings.filter(f => {
+    if (activeSev !== "all" && f.sev !== activeSev) return false;
+    if (!q) return true;
+    return (f.title + " " + f.cat + " " + f.plain + " " + f.facts + " " + f.fix).toLowerCase().includes(q);
+  });
+  const list = $("#findingList");
+  if (!filtered.length) {
+    list.innerHTML = `<div class="panel" style="text-align:center;color:var(--ink-secondary);">По фильтру ничего не найдено. Сбросьте поиск или выберите другую критичность.</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map((f, idx) => {
+    const [lbl, cls] = SEV_LABEL[f.sev];
+    const open = idx < 2 ? " open" : "";
+    return `
+      <article class="finding-item${open}">
+        <button class="finding-summary" type="button" aria-expanded="${idx < 2 ? "true" : "false"}">
+          <div class="finding-head-left">
+            <div class="finding-meta-row">
+              <span class="badge ${cls}">${lbl}</span>
+              <span>${esc(f.cat)}</span>
+              <span>Охват: ${esc(f.scope)}</span>
+            </div>
+            <div class="finding-title">${esc(f.title)}</div>
+          </div>
+          <span class="finding-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="finding-body">
+          <div class="finding-grid">
+            <div class="f-box">
+              <div class="f-box-lbl">Простыми словами (почему это важно)</div>
+              <p>${esc(f.plain)}</p>
+            </div>
+            <div class="f-box">
+              <div class="f-box-lbl">Подтверждённые факты и URL</div>
+              <p>${esc(f.facts)}</p>
+            </div>
+            <div class="f-box">
+              <div class="f-box-lbl">Как исправить</div>
+              <p>${esc(f.fix)}</p>
+            </div>
+            <div class="f-box">
+              <div class="f-box-lbl">Как проверить, что сработало</div>
+              <p>${esc(f.verify)}</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  $$(".finding-summary").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".finding-item");
+      const isOpen = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+}
+
+/* 3. Render Action Plan with localStorage */
+const STORAGE_KEY = "tw_seo_plan_v1";
+let doneMap = {};
+try { doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+let activePlanFilter = "all";
+
+function updateProgressUI() {
+  const total = DATA.steps.length;
+  const doneCount = DATA.steps.filter(s => !!doneMap[s.id]).length;
+  const pct = Math.round((doneCount / total) * 100);
+  $("#sidebarProgressText").textContent = `${doneCount} из ${total}`;
+  $("#sidebarProgressFill").style.width = `${pct}%`;
+  $("#navPlanBadge").textContent = `${doneCount}/${total}`;
+}
+
+function renderPlan() {
+  const filtered = DATA.steps.filter(s => {
+    if (activePlanFilter === "all") return true;
+    if (activePlanFilter === "quick") return s.quick;
+    if (activePlanFilter === "medium") return s.prio === "medium" || s.prio === "low";
+    return s.prio === activePlanFilter;
+  });
+
+  $("#stepList").innerHTML = filtered.map(s => {
+    const [lbl, cls] = SEV_LABEL[s.prio];
+    const checked = !!doneMap[s.id];
+    return `
+      <div class="step-card${checked ? " done" : ""}" data-step="${s.id}">
+        <input class="step-check" type="checkbox" id="chk_${s.id}" ${checked ? "checked" : ""} aria-label="Отметить шаг ${esc(s.title)}">
+        <div>
+          <div class="finding-meta-row">
+            <span class="badge ${cls}">${lbl}</span>
+            ${s.quick ? '<span class="badge b-good">Быстрая победа</span>' : ''}
+            <span>${esc(s.phase)}</span>
+            <span>Кто делает: ${esc(s.role)}</span>
+            <span>Оценка: ${esc(s.effort)}</span>
+          </div>
+          <label class="step-title" for="chk_${s.id}" style="display:block;cursor:pointer;">${esc(s.title)}</label>
+          <p class="step-desc">${esc(s.desc)}</p>
+          <div class="step-foot">
+            <div><span>Как проверить</span>${esc(s.verify)}</div>
+            <div><span>Эффект и индикатор</span>${esc(s.unblocks)} ${esc(s.indicator)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  $$(".step-check").forEach(chk => {
+    chk.addEventListener("change", () => {
+      const id = chk.closest(".step-card").dataset.step;
+      doneMap[id] = chk.checked;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch {}
+      chk.closest(".step-card").classList.toggle("done", chk.checked);
+      updateProgressUI();
+    });
+  });
+  updateProgressUI();
+}
+
+/* 4. Render Tables */
+function renderTables() {
+  $("#sitemapTableBody").innerHTML = DATA.sitemaps.map(([f, sec, cnt, sz, dates, st]) => `
+    <tr>
+      <td class="mono">${esc(f)}</td>
+      <td>${esc(sec)}</td>
+      <td style="font-variant-numeric:tabular-nums;font-weight:700;">${cnt}</td>
+      <td class="mono">${esc(sz)}</td>
+      <td class="mono">${esc(dates)}</td>
+      <td><span class="badge ${st.includes('Дубль') || st.includes('Убрать') || st.includes('Всего 1') ? 'b-high' : 'b-good'}">${esc(st)}</span></td>
+    </tr>
+  `).join("");
+
+  $("#templatesTableBody").innerHTML = DATA.templates.map(([name, url, tl, dl, h1, words, dom, sch, iss]) => `
+    <tr>
+      <td><strong>${esc(name)}</strong></td>
+      <td class="mono">${esc(url)}</td>
+      <td class="mono">T:${tl} / D:${dl}</td>
+      <td>${esc(h1)}</td>
+      <td style="font-variant-numeric:tabular-nums;">${words}</td>
+      <td>${esc(sch)}</td>
+      <td>${esc(iss)}</td>
+    </tr>
+  `).join("");
+
+  $("#geoTableBody").innerHTML = DATA.geo_queries.map(q => `
+    <tr>
+      <td><strong>${esc(q.query)}</strong></td>
+      <td>${esc(q.query_type)}</td>
+      <td><span class="badge ${q.appeared ? 'b-good' : 'b-critical'}">${q.appeared ? 'Да' : 'Нет'}</span></td>
+      <td><span class="badge ${q.domain_cited ? 'b-good' : 'b-critical'}">${q.domain_cited ? 'Да' : 'Нет'}</span></td>
+      <td class="mono">${esc(q.sources_cited.join(', '))}</td>
+      <td>${esc(q.factual_errors)}</td>
+    </tr>
+  `).join("");
+
+  $("#compTableBody").innerHTML = DATA.competitors.map(d => `
+    <tr>
+      <td><strong>${esc(d.dimension)}</strong></td>
+      <td>${esc(d.your_site)}</td>
+      <td>${esc(d.competitors)}</td>
+      <td><span class="badge ${d.winner === 'Your Site' ? 'b-good' : 'b-high'}">${d.winner === 'Your Site' ? 'tradingsworld.com' : 'Конкуренты'}</span></td>
+    </tr>
+  `).join("");
+
+  $("#offsiteTableBody").innerHTML = DATA.offsite.map(p => `
+    <tr>
+      <td><strong>${esc(p.platform)}</strong></td>
+      <td class="mono">${esc(p.url)}</td>
+      <td>${esc(p.name_match)}</td>
+      <td><span class="badge ${p.facts_status === 'Aligned' ? 'b-good' : (p.facts_status === 'Contradicts site' ? 'b-critical' : 'b-high')}">${esc(p.facts_status)}</span></td>
+      <td>${esc(p.notes)}</td>
+    </tr>
+  `).join("");
+
+  $("#paaTableBody").innerHTML = DATA.paa.map(p => `
+    <tr>
+      <td><strong>${esc(p.question)}</strong></td>
+      <td>${esc(p.funnel_stage)}</td>
+      <td><span class="badge ${p.answered_on_site ? 'b-good' : 'b-critical'}">${p.answered_on_site ? 'Да' : 'Нет (пробел)'}</span></td>
+      <td>${esc(p.serp_format)}</td>
+    </tr>
+  `).join("");
+}
+
+/* 5. Render Keywords */
+let activeKw = "all";
+function renderKeywords() {
+  const items = DATA.keywords.filter(k => activeKw === "all" || k.intent === activeKw);
+  const intentRu = { Transactional: "Транзакц.", Commercial: "Коммерч.", Informational: "Инфо", Navigational: "Бренд" };
+  $("#kwTableBody").innerHTML = items.map(k => `
+    <tr>
+      <td><strong>${esc(k.keyword)}</strong></td>
+      <td>${esc(k.cluster)}</td>
+      <td>${intentRu[k.intent] || esc(k.intent)}</td>
+      <td><span class="badge ${k.opportunity === 'High' ? 'b-good' : 'b-medium'}">${k.opportunity === 'High' ? 'Высокий' : 'Средний'}</span></td>
+      <td>${esc(k.current_ranking)}</td>
+      <td>${esc(k.recommended_action)}</td>
+    </tr>
+  `).join("");
+}
+
+/* 6. Fix Kit Viewer */
+let activeFix = "robots";
+function renderFix() {
+  $("#fixFileName").textContent = FIX_META[activeFix].file;
+  $("#fixCodePre").textContent = DATA.fixes[activeFix];
+}
+
+/* Theme Toggle */
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  $("#themeIcon").textContent = theme === "dark" ? "☀" : "☾";
+  $("#themeLabel").textContent = theme === "dark" ? "Светлая тема" : "Тёмная тема";
+  try { localStorage.setItem("tw_seo_theme", theme); } catch {}
+}
+
+/* Wire Events */
+document.addEventListener("DOMContentLoaded", () => {
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem("tw_seo_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch {}
+  applyTheme(savedTheme);
+
+  renderCategories();
+  renderFindings();
+  renderPlan();
+  renderTables();
+  renderKeywords();
+  renderFix();
+
+  $("#themeToggle").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  $("#findingSearch").addEventListener("input", renderFindings);
+  $$("#findingFilters .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      $$("#findingFilters .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeSev = btn.dataset.sev;
+      renderFindings();
+    });
+  });
+
+  $$("#planFilters .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      $$("#planFilters .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activePlanFilter = btn.dataset.plan;
+      renderPlan();
+    });
+  });
+
+  $("#resetPlanBtn").addEventListener("click", () => {
+    doneMap = {};
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    renderPlan();
+    showToast("Отметки плана сброшены");
+  });
+
+  $$("#kwFilters .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      $$("#kwFilters .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeKw = btn.dataset.kw;
+      renderKeywords();
+    });
+  });
+
+  $$("#fixTabs .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      $$("#fixTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFix = btn.dataset.fix;
+      renderFix();
+    });
+  });
+
+  $("#copyFixBtn").addEventListener("click", async () => {
+    const txt = DATA.fixes[activeFix];
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast("Скопировано: " + FIX_META[activeFix].file);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+      showToast("Скопировано: " + FIX_META[activeFix].file);
+    }
+  });
+
+  $("#downloadFixBtn").addEventListener("click", () => {
+    const blob = new Blob([DATA.fixes[activeFix]], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = FIX_META[activeFix].file;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast("Скачан файл: " + FIX_META[activeFix].file);
+  });
+
+  $("#copyDecisionsBtn").addEventListener("click", async () => {
+    const lines = ["Решения владельца по SEO-аудиту tradingsworld.com (29.12.2026):", ""];
+    $$("#decisionGrid .decision-card").forEach(card => {
+      const q = card.dataset.q;
+      const sel = card.querySelector("input:checked");
+      lines.push(q + ": " + (sel ? sel.value : "Не выбрано"));
+    });
+    const out = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(out);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = out; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+    }
+    showToast("Решения скопированы в буфер обмена");
+  });
+
+  /* Mobile Drawer */
+  const sidebar = $("#sidebar");
+  const backdrop = $("#drawerBackdrop");
+  const toggleBtn = $("#menuToggle");
+  function setDrawer(open) {
+    sidebar.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    toggleBtn.setAttribute("aria-expanded", String(open));
+  }
+  toggleBtn.addEventListener("click", () => setDrawer(!sidebar.classList.contains("open")));
+  backdrop.addEventListener("click", () => setDrawer(false));
+  $$(".nav-link").forEach(a => a.addEventListener("click", () => setDrawer(false)));
+
+  /* Scroll Spy */
+  const sections = $$("main .section");
+  const links = $$(".nav-link");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const id = "#" + en.target.id;
+        links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === id));
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(s => io.observe(s));
+
+  document.body.setAttribute("data-ready", "1");
+});
+</script>
+</body>
+</html>
